@@ -1,0 +1,1985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Explorer | O-Level Syllabus D (4024) | K210209♤ Studios</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- KaTeX for rendering mathematical formulas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            panel: '#1e293b',
+                            text: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+        /* Sidebar transitions */
+        .sidebar-open { transform: translateX(0); }
+        .sidebar-closed { transform: translateX(-100%); }
+        
+        @media (min-width: 1024px) {
+            .main-shifted { margin-left: 16rem; }
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .math-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .example-accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .example-accordion-content.expanded {
+            max-height: 1400px;
+            transition: max-height 0.5s ease-in;
+        }
+        
+        input[type=number] { -moz-appearance: textfield; }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        
+        .theory-box { background: rgba(15, 23, 42, 0.75); border-radius: 12px; padding: 28px; margin-bottom: 28px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.7; }
+        .theory-title { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 12px; margin-bottom: 16px; color: #38bdf8; }
+        .pro-tip { background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b; padding: 18px; font-size: 0.95rem; border-radius: 8px; margin-top: 20px; line-height: 1.7; color: #fde68a; }
+        .formula-box { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 16px; margin: 14px 0; text-align: center; font-family: monospace; color: #38bdf8; font-size: 1.05rem; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Top Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900 border-b border-slate-700 h-16 flex items-center justify-between px-4 lg:px-6">
+        <div class="flex items-center gap-4">
+            <button id="hamburgerBtn" class="text-slate-300 hover:text-white p-2 rounded focus:outline-none focus:ring-2 focus:ring-brand-500 transition-colors">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div class="flex items-center gap-2">
+                <i class="fas fa-square-root-variable text-brand-500 text-2xl"></i>
+                <span class="font-bold text-xl tracking-tight hidden sm:block">Math Explorer <span class="text-xs font-normal text-slate-400 ml-2">Syllabus D (4024)</span></span>
+            </div>
+        </div>
+        <div class="text-sm font-semibold text-brand-500 bg-brand-500/10 px-3.5 py-1.5 rounded-full border border-brand-500/20">
+            K210209♤ Studios
+        </div>
+    </nav>
+
+    <!-- Sidebar / Drawer -->
+    <aside id="sidebar" class="fixed top-16 left-0 h-[calc(100vh-4rem)] w-64 bg-slate-800 border-r border-slate-700 z-40 transition-transform duration-300 ease-in-out sidebar-closed lg:sidebar-open overflow-y-auto">
+        <div class="p-4 space-y-1">
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4 px-2">Core Modules</p>
+            <button onclick="switchTab('home')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors bg-slate-700 text-white font-medium" data-target="home"><i class="fas fa-home w-5"></i> Home</button>
+            <button onclick="switchTab('graphs')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors font-medium" data-target="graphs"><i class="fas fa-chart-line w-5 text-blue-400"></i> Algebra & Graphs</button>
+            <button onclick="switchTab('kinematics')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors font-medium" data-target="kinematics"><i class="fas fa-gauge-high w-5 text-indigo-400"></i> Kinematics & Motion</button>
+            <button onclick="switchTab('trig')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors font-medium" data-target="trig"><i class="fas fa-cube w-5 text-emerald-400"></i> Trig & 3D Shapes</button>
+            <button onclick="switchTab('vectors')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors font-medium" data-target="vectors"><i class="fas fa-arrows-to-dot w-5 text-amber-400"></i> Vectors</button>
+            <button onclick="switchTab('stats')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700 hover:text-white rounded-lg transition-colors font-medium" data-target="stats"><i class="fas fa-chart-bar w-5 text-purple-400"></i> Statistics & Prob.</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="pt-16 min-h-screen flex flex-col transition-all duration-300 ease-in-out lg:main-shifted">
+        <div class="flex-grow p-4 md:p-8 max-w-7xl mx-auto w-full">
+            
+            <!-- HOME TAB -->
+            <section id="home" class="tab-content active max-w-5xl mx-auto">
+                <div class="text-center py-16 md:py-24 relative">
+                    <div class="absolute inset-0 bg-gradient-to-b from-brand-900/20 to-transparent -z-10 rounded-3xl"></div>
+                    <div class="inline-block p-6 rounded-full bg-slate-800 text-brand-500 mb-6 border border-slate-700 shadow-2xl">
+                        <i class="fas fa-graduation-cap text-5xl"></i>
+                    </div>
+                    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 text-white tracking-tight">
+                        Master <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-cyan-400">O-Level</span> Mathematics
+                    </h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                        Your ultimate study companion for Cambridge Syllabus D (4024). Featuring fully interactive 3D rotatable models, comprehensive Kinematics graph conversion suites, Completing the Square solvers, and exhaustive study notes.
+                    </p>
+                    <div class="inline-flex items-center gap-2 bg-slate-800/90 text-emerald-400 font-semibold px-6 py-2.5 rounded-full border border-slate-700 shadow-lg text-sm md:text-base">
+                        <i class="fas fa-code text-brand-500"></i> Made by K210209♤ Studios
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALGEBRA & GRAPHS TAB -->
+            <section id="graphs" class="tab-content max-w-6xl mx-auto">
+                <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-700 pb-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2"><i class="fas fa-chart-line text-blue-400 mr-2"></i> Algebra & Graphs</h2>
+                        <p class="text-slate-400 text-sm">Visualize polynomials, asymptotes, exponentials, and master completing the square.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <select id="graphType" class="bg-slate-800 border border-slate-600 text-white text-sm rounded-lg p-2.5 outline-none font-medium" onchange="updateGraphUI()">
+                            <option value="poly">Polynomial (Quadratic / Cubic)</option>
+                            <option value="recip">Reciprocal ( y = a/x )</option>
+                            <option value="exp">Exponential ( y = a(b)^x )</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Interactive Graph Container -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                    <div class="lg:col-span-2 math-card p-4 relative bg-slate-800">
+                        <canvas id="graphCanvas" width="800" height="450" class="w-full h-auto bg-slate-900 rounded-lg border border-slate-700"></canvas>
+                        <div class="absolute top-6 right-6 bg-slate-900/90 p-3 rounded-lg backdrop-blur-sm border border-slate-600 shadow-xl">
+                            <p class="text-sm font-mono text-blue-400 font-bold" id="equationDisplay">y = x²</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Controls -->
+                    <div class="math-card p-6 flex flex-col gap-4">
+                        <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">Function Controls</h3>
+                        
+                        <div id="polyControls" class="space-y-4">
+                            <label class="block text-xs font-medium text-slate-300">
+                                a (x³ term - Cubic)
+                                <input type="range" id="paramA" min="-2" max="2" step="0.1" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                            <label class="block text-xs font-medium text-slate-300">
+                                b (x² term - Quadratic)
+                                <input type="range" id="paramB" min="-5" max="5" step="0.1" value="1" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                            <label class="block text-xs font-medium text-slate-300">
+                                c (x term - Linear)
+                                <input type="range" id="paramC" min="-10" max="10" step="0.5" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                            <label class="block text-xs font-medium text-slate-300">
+                                d (Constant / y-intercept)
+                                <input type="range" id="paramD" min="-10" max="10" step="1" value="0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                        </div>
+
+                        <div id="recipControls" class="space-y-4 hidden">
+                            <label class="block text-xs font-medium text-slate-300">
+                                Numerator a
+                                <input type="range" id="paramRecipA" min="-10" max="10" step="1" value="2" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                        </div>
+
+                        <div id="expControls" class="space-y-4 hidden">
+                            <label class="block text-xs font-medium text-slate-300">
+                                Base b (Must be > 0)
+                                <input type="range" id="paramExpB" min="0.1" max="4" step="0.1" value="2" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                            <label class="block text-xs font-medium text-slate-300">
+                                Multiplier a
+                                <input type="range" id="paramExpA" min="-5" max="5" step="0.5" value="1" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none mt-2 accent-blue-500">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completing the Square Interactive Solver -->
+                <div class="math-card p-6 md:p-8 mb-12 bg-slate-800/90 border-blue-500/30">
+                    <h3 class="text-2xl font-bold text-white mb-4 flex items-center gap-3">
+                        <i class="fas fa-toolbox text-blue-400"></i> Completing the Square Interactive Solver
+                    </h3>
+                    <p class="text-slate-300 text-sm mb-6">Convert any quadratic expression in the form \(ax^2 + bx + c\) into the vertex form \(a(x + p)^2 + q\) instantly.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Coefficient a</label>
+                            <input type="number" id="cts_a" value="1" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white font-mono text-center outline-none focus:border-blue-500" oninput="solveCompletingSquare()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Coefficient b</label>
+                            <input type="number" id="cts_b" value="-6" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white font-mono text-center outline-none focus:border-blue-500" oninput="solveCompletingSquare()">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-400 uppercase mb-1">Constant c</label>
+                            <input type="number" id="cts_c" value="5" step="1" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white font-mono text-center outline-none focus:border-blue-500" oninput="solveCompletingSquare()">
+                        </div>
+                    </div>
+
+                    <div id="cts_output" class="bg-slate-900 p-6 rounded-xl border border-slate-700 space-y-4 font-mono text-sm">
+                        <!-- Output populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Deep Theory Section: Algebra & Graphs & Completing the Square -->
+                <div class="mb-12 space-y-8">
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Study Notes: Algebra, Quadratic Graphs & Completing the Square</h3>
+                    
+                    <div class="theory-box">
+                        <div class="theory-title text-blue-300"><i class="fas fa-book-open"></i> Method: Completing the Square Step-by-Step</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Completing the square rewrites a quadratic expression \(ax^2 + bx + c\) into the vertex form \(a(x + p)^2 + q\). This form is extremely powerful because it allows you to immediately read off the turning point (vertex) of the parabola as \((-p, q)\).</p>
+                        
+                        <div class="space-y-4 text-slate-300 text-sm">
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <span class="font-bold text-blue-400">Step 1: Factor out a</span><br>
+                                If \(a \neq 1\), factor out \(a\) from the \(x^2\) and \(x\) terms: \(a \left[ x^2 + \frac{b}{a}x \right] + c\).
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <span class="font-bold text-blue-400">Step 2: Half the x coefficient</span><br>
+                                Inside the bracket, take half of the coefficient of \(x\) (which is \(\frac{b}{2a}\)). Write the bracket as \(\left(x + \frac{b}{2a}\right)^2\).
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <span class="font-bold text-blue-400">Step 3: Subtract the square & simplify</span><br>
+                                Subtract the square of that half-coefficient: \(\left(\frac{b}{2a}\right)^2\), multiply back by \(a\), and add \(c\) to find \(q\).
+                            </div>
+                        </div>
+                        <div class="pro-tip">
+                            <strong>Exam Pro-Tip:</strong> If a Cambridge exam question asks for "the minimum value of \(x^2 + 6x + 11\)" and "the value of \(x\) for which this occurs", do NOT use calculus or trial and error. Complete the square immediately. The minimum value is \(q\), and it occurs when the squared bracket equals zero (i.e. \(x = -p\)).
+                        </div>
+                    </div>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-blue-300"><i class="fas fa-book-open"></i> The Straight Line Equation: y = mx + c</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Every linear relationship can be expressed in this fundamental form. Understanding the distinct roles of \(m\) and \(c\) is critical for coordinate geometry questions in Cambridge examinations.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
+                            <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                                <h5 class="text-blue-400 font-bold mb-2">Gradient (m)</h5>
+                                <p class="text-sm text-slate-300">Measures the steepness and direction of the line. Calculated as the vertical change divided by the horizontal change (\( \frac{\text{Rise}}{\text{Run}} = \frac{y_2 - y_1}{x_2 - x_1} \)). Positive gradients slope upward from left to right; negative gradients slope downward.</p>
+                            </div>
+                            <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                                <h5 class="text-blue-400 font-bold mb-2">Y-Intercept (c)</h5>
+                                <p class="text-sm text-slate-300">The exact coordinate point where the line crosses the vertical y-axis. At this point, the horizontal coordinate \(x\) is always equal to 0.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Worked Examples: Algebra & Graphs</h3>
+                    <div id="graphs-examples"></div>
+                </div>
+            </section>
+
+            <!-- KINEMATICS & MOTION TAB -->
+            <section id="kinematics" class="tab-content max-w-6xl mx-auto">
+                <div class="mb-8 border-b border-slate-700 pb-4">
+                    <h2 class="text-3xl font-bold text-white mb-2"><i class="fas fa-gauge-high text-indigo-400 mr-2"></i> Kinematics & Motion Graphs</h2>
+                    <p class="text-slate-400 text-sm">Comprehensive study of distance-time graphs, speed-time graphs, conversions, rules, formulas, and acceleration.</p>
+                </div>
+
+                <!-- Kinematic Visualizer -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+                    <div class="lg:col-span-2 math-card p-4 bg-slate-800">
+                        <div class="flex justify-between items-center mb-3 px-2">
+                            <span class="text-sm font-bold text-indigo-300" id="kinematicGraphTitle">Speed-Time Graph (Velocity-Time)</span>
+                            <div class="flex gap-2">
+                                <button onclick="setKinematicView('speed')" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white rounded text-xs font-semibold transition-colors">Speed-Time</button>
+                                <button onclick="setKinematicView('distance')" class="px-3 py-1 bg-slate-700 hover:bg-slate-600 text-white rounded text-xs font-semibold transition-colors">Distance-Time</button>
+                            </div>
+                        </div>
+                        <canvas id="kinematicCanvas" width="800" height="400" class="w-full h-auto bg-slate-900 rounded-lg border border-slate-700"></canvas>
+                    </div>
+                    <div class="math-card p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2 mb-4">Motion Analysis Panel</h3>
+                            <p class="text-sm text-slate-300 mb-4 leading-relaxed">This interactive panel switches between Distance-Time and Speed-Time representations to demonstrate how motion parameters interrelate.</p>
+                            <ul class="text-xs text-slate-300 space-y-2 mb-4 list-disc pl-4 leading-relaxed">
+                                <li><strong>Phase 1:</strong> Uniform acceleration (speed increases linearly).</li>
+                                <li><strong>Phase 2:</strong> Constant speed (zero acceleration).</li>
+                                <li><strong>Phase 3:</strong> Uniform deceleration to a stop.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-indigo-500/30 text-xs font-mono text-indigo-300 space-y-1.5">
+                            <div>Total Distance = Area Under Speed-Time Graph</div>
+                            <div>Phase 1 Area = 0.5 × 10 × 20 = 100 m</div>
+                            <div>Phase 2 Area = 20 × 20 = 400 m</div>
+                            <div>Phase 3 Area = 0.5 × 20 × 20 = 200 m</div>
+                            <div class="text-white font-bold pt-2 border-t border-slate-700">Total Distance = 700 meters</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Kinematics Study Notes with Graphs, Rules, Conversion, and Tips -->
+                <div class="mb-12 space-y-8">
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Study Notes: Comprehensive Kinematics Guide & Graph Conversions</h3>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-indigo-300"><i class="fas fa-book-open"></i> 1. Distance-Time Graphs</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">A distance-time graph plots how far an object has travelled away from a starting point over elapsed time.</p>
+                        
+                        <div class="formula-box">
+                            Gradient of Distance-Time Graph = Speed (\( v = \frac{\Delta s}{\Delta t} \))
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-indigo-400 font-bold mb-1">Diagonal Straight Line</h5>
+                                <p class="text-xs text-slate-300">Constant speed. Equal distances covered in equal time intervals.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-indigo-400 font-bold mb-1">Horizontal Flat Line</h5>
+                                <p class="text-xs text-slate-300">Stationary object. Distance does not change as time increases (Speed = 0).</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-indigo-400 font-bold mb-1">Curved Line</h5>
+                                <p class="text-xs text-slate-300">Changing speed (acceleration or deceleration). Gradient of tangent gives instantaneous speed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-indigo-300"><i class="fas fa-book-open"></i> 2. Speed-Time Graphs (Velocity-Time) & Fundamental Rules</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Speed-time graphs are heavily examined in Cambridge Syllabus D. You must master two golden rules:</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
+                            <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                                <h5 class="text-indigo-400 font-bold mb-2">Rule 1: Gradient = Acceleration</h5>
+                                <p class="text-sm text-slate-300 mb-3">The steepness of the speed-time graph represents acceleration (\( a = \frac{v - u}{t} \)).</p>
+                                <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                                    <li>Positive gradient: Speeding up (accelerating).</li>
+                                    <li>Zero gradient (flat): Moving at constant speed (NOT stopped).</li>
+                                    <li>Negative gradient: Slowing down (decelerating / retardation).</li>
+                                </ul>
+                            </div>
+                            <div class="bg-slate-900 p-5 rounded-xl border border-slate-700">
+                                <h5 class="text-indigo-400 font-bold mb-2">Rule 2: Area Under Graph = Distance</h5>
+                                <p class="text-sm text-slate-300 mb-3">The total physical distance travelled is the geometric area enclosed between the graph line and the time axis.</p>
+                                <ul class="text-xs text-slate-400 space-y-1.5 list-disc pl-4">
+                                    <li>Split regions into rectangles (\( \text{width} \times \text{height} \)).</li>
+                                    <li>Split triangles into (\( \frac{1}{2} \times \text{base} \times \text{height} \)).</li>
+                                    <li>Split trapeziums into (\( \frac{a+b}{2} \times \text{height} \)).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-indigo-300"><i class="fas fa-book-open"></i> 3. Converting Distance-Time to Speed-Time (and Vice Versa)</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Exam questions often test your ability to convert a distance-time motion story into a speed-time graph:</p>
+                        <ol class="list-decimal pl-6 text-slate-300 space-y-3">
+                            <li><strong>Calculate Speeds per Section:</strong> For each straight-line section on a distance-time graph, calculate the gradient (\(\text{Speed} = \frac{\text{Distance}}{\text{Time}}\)).</li>
+                            <li><strong>Plot Speed Values:</strong> On your new speed-time graph, plot these speed values on the vertical axis against the corresponding time intervals on the horizontal axis.</li>
+                            <li><strong>Handle Transitions:</strong> If the distance-time graph is curved (accelerating), the speed-time graph will show an upward sloping straight line (uniform acceleration).</li>
+                        </ol>
+                        <div class="pro-tip">
+                            <strong>Kinematics Pro-Tip:</strong> Always check your units! If speed is in m/s and time in seconds, distance is in meters. If speed is in km/h and time in hours, be very careful when combining units or converting to m/s by dividing by 3.6.
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Worked Examples: Kinematics</h3>
+                    <div id="kinematics-examples"></div>
+                </div>
+            </section>
+
+            <!-- TRIGONOMETRY & 3D TAB -->
+            <section id="trig" class="tab-content max-w-6xl mx-auto">
+                <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-700 pb-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2"><i class="fas fa-cube text-emerald-400 mr-2"></i> Trigonometry & Fully Interactive 3D Shapes</h2>
+                        <p class="text-slate-400 text-sm">Master 3D projections, interactive mouse/touch wireframe rotation with free zoom, and angle diagrams.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <select id="trigMode" class="bg-slate-800 border border-slate-600 text-emerald-400 font-bold text-sm rounded-lg p-2.5 outline-none" onchange="updateTrigUI()">
+                            <option value="3d">Fully Interactive 3D Shape Visualizer</option>
+                            <option value="right">Right-Angled Triangle (2D)</option>
+                            <option value="general">General Triangle / SAS (2D)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- INTERACTIVE PANELS -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-12">
+                    
+                    <!-- Visualizer Canvas -->
+                    <div class="lg:col-span-3 math-card p-4 flex flex-col items-center justify-center min-h-[500px] bg-slate-800 relative select-none">
+                        <div class="absolute top-4 left-4 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-300 backdrop-blur-sm z-10 flex items-center gap-2">
+                            <i class="fas fa-arrows-spin text-emerald-400"></i> Drag to rotate | Scroll or pinch to zoom
+                        </div>
+                        <div class="absolute top-4 right-4 z-10 flex gap-2">
+                            <div class="flex items-center bg-slate-900/90 border border-slate-600 rounded-lg backdrop-blur-sm overflow-hidden text-xs">
+                                <button onclick="changeZoom(-0.1)" title="Zoom Out" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold border-r border-slate-700 transition-colors"><i class="fas fa-search-minus"></i></button>
+                                <span id="zoomDisplay" class="px-2 font-mono text-slate-300">40%</span>
+                                <button onclick="changeZoom(0.1)" title="Zoom In" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold border-l border-slate-700 transition-colors"><i class="fas fa-search-plus"></i></button>
+                                <button onclick="resetZoom()" title="Reset Zoom to Default (60% unzoomed)" class="px-2 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-400 border-l border-slate-700 transition-colors text-[10px]">Reset</button>
+                            </div>
+                            <button onclick="toggleAutoRotate()" id="autoRotateBtn" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-emerald-400 text-xs font-bold rounded-lg border border-slate-600 transition-colors">
+                                <i class="fas fa-play mr-1"></i> Auto-Rotate: OFF
+                            </button>
+                        </div>
+                        <canvas id="trigCanvas" width="600" height="480" class="bg-slate-900 rounded-xl border border-slate-700 w-full shadow-inner cursor-grab active:cursor-grabbing"></canvas>
+                        <div id="trigMsgBox" class="absolute bottom-6 bg-slate-900/95 px-4 py-2 rounded-xl backdrop-blur-sm border border-slate-600 text-xs font-mono text-emerald-400">
+                            Interactive rotatable 3D wireframe model (60% unzoomed default, fully zoomable).
+                        </div>
+                    </div>
+
+                    <!-- Controls Panel -->
+                    <div class="lg:col-span-2 math-card p-6 flex flex-col justify-start overflow-y-auto max-h-[540px]">
+                        
+                        <!-- 3D CONTROLS -->
+                        <div id="panel-3d" class="space-y-5">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">3D Shape Breaker</h3>
+                            <p class="text-xs text-slate-400 mb-4 leading-relaxed">Select a 3D geometry model. Adjust dimensions to see the internal right-angled triangle extracted in emerald wireframe.</p>
+                            
+                            <select id="shape3DType" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white outline-none font-mono text-sm mb-4" onchange="calculateTrig()">
+                                <option value="cuboid">Cuboid (Rectangular Box)</option>
+                                <option value="pyramid">Square-Based Pyramid</option>
+                                <option value="prism">Triangular Prism</option>
+                            </select>
+
+                            <div id="inputs-cuboid" class="space-y-3">
+                                <label class="block text-xs font-bold text-slate-400">Length (x) <input type="number" id="c_len" value="8" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                                <label class="block text-xs font-bold text-slate-400">Width (z) <input type="number" id="c_wid" value="6" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                                <label class="block text-xs font-bold text-slate-400">Height (y) <input type="number" id="c_hgt" value="5" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                            </div>
+
+                            <div id="inputs-pyramid" class="space-y-3 hidden">
+                                <label class="block text-xs font-bold text-slate-400">Base Side Length <input type="number" id="p_base" value="10" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                                <label class="block text-xs font-bold text-slate-400">Vertical Height (center) <input type="number" id="p_hgt" value="12" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                            </div>
+
+                            <div id="inputs-prism" class="space-y-3 hidden">
+                                <label class="block text-xs font-bold text-slate-400">Base Width <input type="number" id="pr_wid" value="6" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                                <label class="block text-xs font-bold text-slate-400">Prism Length <input type="number" id="pr_len" value="10" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                                <label class="block text-xs font-bold text-slate-400">Vertical Height <input type="number" id="pr_hgt" value="4" step="1" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label>
+                            </div>
+                            
+                            <button onclick="calculateTrig()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl transition-colors mt-3 shadow-lg">Update 3D Model</button>
+                        </div>
+
+                        <!-- RIGHT ANGLED 2D CONTROLS -->
+                        <div id="panel-right" class="space-y-5 hidden">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">Right-Angled Solver</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-xs font-bold text-slate-400">Base (b)<input type="number" id="trigBase" value="4" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label></div>
+                                <div><label class="block text-xs font-bold text-slate-400">Height (a)<input type="number" id="trigHeight" value="3" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white mt-1 font-mono"></label></div>
+                            </div>
+                            <button onclick="calculateTrig()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl transition-colors mt-3">Calculate</button>
+                        </div>
+
+                        <!-- GENERAL 2D CONTROLS -->
+                        <div id="panel-general" class="space-y-5 hidden">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">General Triangle (SAS)</h3>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div><label class="block text-xs font-bold text-slate-400">Side a<input type="number" id="genSideA" value="7" class="w-full bg-slate-900 border rounded-lg p-2 text-white mt-1 text-center font-mono"></label></div>
+                                <div><label class="block text-xs font-bold text-slate-400">Angle C°<input type="number" id="genAngleC" value="40" class="w-full bg-slate-900 border rounded-lg p-2 text-white mt-1 text-center font-mono"></label></div>
+                                <div><label class="block text-xs font-bold text-slate-400">Side b<input type="number" id="genSideB" value="10" class="w-full bg-slate-900 border rounded-lg p-2 text-white mt-1 text-center font-mono"></label></div>
+                            </div>
+                            <button onclick="calculateTrig()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl transition-colors mt-3">Calculate</button>
+                        </div>
+
+                        <!-- RESULTS BOX -->
+                        <div class="mt-6 p-4 bg-slate-900 rounded-xl border border-emerald-500/30">
+                            <h4 class="text-xs font-bold text-emerald-400 mb-3 uppercase tracking-wider"><i class="fas fa-calculator mr-1"></i> Analysis Steps</h4>
+                            <div class="space-y-2 text-sm font-mono text-slate-300" id="trigResults"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Theory Section with Proper Diagrams for Angle of Elevation & Depression -->
+                <div class="mb-12 space-y-8">
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Study Notes: Trigonometry, 3D Slicing & Elevation/Depression Diagrams</h3>
+                    
+                    <div class="theory-box">
+                        <div class="theory-title text-emerald-300"><i class="fas fa-book-open"></i> Angles of Elevation and Depression (With Proper Diagrams)</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">A common pitfall in examinations is misinterpreting the angle of depression. The fundamental rule is that both elevation and depression are <strong>always</strong> measured relative to an imaginary horizontal line of sight passing through the observer's eye.</p>
+                        
+                        <!-- Visual Diagram Box for Depression -->
+                        <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 my-4 text-xs font-mono text-emerald-400 leading-relaxed">
+                            <pre class="overflow-x-auto">
+      [Observer at Height A] ------------ Horizontal Line of Sight ------------
+                           \                                                   |
+                            \  Angle of Depression                              |
+                             \                                                   |  Vertical Height
+                              \                                                  |  (Opposite)
+                               \                                                 |
+                                [Object on Ground B] -----------------------------
+                                    \<- Distance along ground (Adjacent) ->/
+                            </pre>
+                            <p class="text-slate-300 text-center mt-4 font-sans text-sm leading-relaxed">
+                                <strong>Rule of Z-Angles (Alternate Interior Angles):</strong> Because horizontal lines are parallel, the angle of depression from A looking down to B is mathematically identical to the angle of elevation from B looking up to A.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-emerald-300"><i class="fas fa-book-open"></i> Slicing 3D Shapes: The Cutting Plane Technique</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Trigonometry ratios (SOH CAH TOA) and Pythagoras' theorem can only be applied inside flat 2D right-angled triangles. When faced with 3D space diagonal questions, you must slice through the solid to reveal the hidden right-angled triangle.</p>
+                        <ul class="list-disc pl-6 text-slate-300 space-y-2.5">
+                            <li><strong>Step 1:</strong> Identify the target line (e.g., the longest space diagonal of a cuboid).</li>
+                            <li><strong>Step 2:</strong> Form a 2D triangle using the target line, the vertical height of the shape, and the diagonal running across the base floor.</li>
+                            <li><strong>Step 3:</strong> Apply Pythagoras on the base floor first to find the base diagonal length, then use trigonometry with the vertical height to find the required angle.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Worked Examples: Trigonometry</h3>
+                    <div id="trig-examples"></div>
+                </div>
+            </section>
+
+            <!-- VECTORS TAB -->
+            <section id="vectors" class="tab-content max-w-6xl mx-auto">
+                <div class="mb-8 border-b border-slate-700 pb-4">
+                    <h2 class="text-3xl font-bold text-white mb-2"><i class="fas fa-arrows-to-dot text-amber-400 mr-2"></i> Vectors & Column Transformations</h2>
+                    <p class="text-slate-400 text-sm">Visualize vector addition, scalar multiples, magnitudes, and collinearity proofs.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+                    <div class="math-card p-6 flex flex-col items-center justify-center bg-slate-800 relative">
+                        <canvas id="vectorCanvas" width="450" height="450" class="bg-slate-900 rounded-xl border border-slate-700 w-full max-w-[450px] shadow-inner"></canvas>
+                    </div>
+
+                    <div class="math-card p-6 flex flex-col justify-between">
+                        <h3 class="text-xl font-bold text-white mb-4">Vector Operations Visualizer</h3>
+                        
+                        <div class="space-y-5">
+                            <div class="p-4 bg-slate-900/90 rounded-xl border-l-4 border-l-blue-500">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="font-bold text-blue-400 text-sm">Vector A</h4>
+                                    <label class="text-xs text-slate-400 font-mono">Scalar k: <input type="number" id="scalarA" value="1" step="0.5" class="w-16 bg-slate-800 border rounded px-1 py-0.5 text-white ml-1 text-center font-mono"></label>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex-1"><label class="block text-[10px] text-slate-500 uppercase">x component</label><input type="number" id="vecAx" value="3" class="w-full bg-slate-800 border rounded-lg p-2.5 text-white text-center font-mono"></div>
+                                    <div class="flex-1"><label class="block text-[10px] text-slate-500 uppercase">y component</label><input type="number" id="vecAy" value="2" class="w-full bg-slate-800 border rounded-lg p-2.5 text-white text-center font-mono"></div>
+                                </div>
+                            </div>
+
+                            <div class="p-4 bg-slate-900/90 rounded-xl border-l-4 border-l-red-500">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="font-bold text-red-400 text-sm">Vector B</h4>
+                                    <label class="text-xs text-slate-400 font-mono">Scalar m: <input type="number" id="scalarB" value="1" step="0.5" class="w-16 bg-slate-800 border rounded px-1 py-0.5 text-white ml-1 text-center font-mono"></label>
+                                </div>
+                                <div class="flex gap-4">
+                                    <div class="flex-1"><label class="block text-[10px] text-slate-500 uppercase">x component</label><input type="number" id="vecBx" value="-1" class="w-full bg-slate-800 border rounded-lg p-2.5 text-white text-center font-mono"></div>
+                                    <div class="flex-1"><label class="block text-[10px] text-slate-500 uppercase">y component</label><input type="number" id="vecBy" value="3" class="w-full bg-slate-800 border rounded-lg p-2.5 text-white text-center font-mono"></div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="drawVectors()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 px-4 rounded-xl shadow-lg">Update Plot</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deep Theory Section -->
+                <div class="mb-12 space-y-8">
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Study Notes: Vectors & Collinearity</h3>
+                    
+                    <div class="theory-box">
+                        <div class="theory-title text-amber-300"><i class="fas fa-book-open"></i> Column Vectors and Magnitude</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">A vector represents magnitude (length) and direction. Expressed as a column vector \( \begin{pmatrix} x \\ y \end{pmatrix} \), the top entry denotes horizontal movement (right is positive, left is negative) and the bottom entry denotes vertical movement (up is positive, down is negative).</p>
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                            <h5 class="text-amber-400 font-bold mb-2">Magnitude Formula</h5>
+                            <p class="text-sm text-slate-300">The length of a vector \( |\mathbf{a}| \) is calculated using Pythagoras' theorem on its components: \( |\mathbf{a}| = \sqrt{x^2 + y^2} \).</p>
+                        </div>
+                    </div>
+
+                    <div class="theory-box">
+                        <div class="theory-title text-amber-300"><i class="fas fa-book-open"></i> Proving Collinearity (Exam Essential)</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">To prove three points A, B, and C lie on a single straight line, your written answer must explicitly state two mathematical proofs:</p>
+                        <ol class="list-decimal pl-6 text-slate-300 space-y-2">
+                            <li>Prove that vector \( \mathbf{AB} \) is a scalar multiple of vector \( \mathbf{BC} \) (proving they are parallel).</li>
+                            <li>State clearly that because they share a common point (point B), they form one continuous straight line.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Worked Examples: Vectors</h3>
+                    <div id="vectors-examples"></div>
+                </div>
+            </section>
+
+            <!-- STATISTICS & PROB TAB (EXHAUSTIVE SYLLABUS REWORK) -->
+            <section id="stats" class="tab-content max-w-6xl mx-auto">
+                <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between border-b border-slate-700 pb-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2"><i class="fas fa-chart-bar text-purple-400 mr-2"></i> Statistics & Probability Suite</h2>
+                        <p class="text-slate-400 text-sm">Complete Cambridge O-Level (Syllabus D 4024) coverage: stem-and-leaf, pie charts, histograms, cumulative frequency curves, box plots, scatter diagrams, tree diagrams & conditional probability.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <select id="statsMode" class="bg-slate-800 border border-slate-600 text-purple-400 font-bold text-sm rounded-lg p-2.5 outline-none" onchange="updateStatsUI()">
+                            <option value="histogram">1. Histogram & Frequency Density Visualizer</option>
+                            <option value="cumfreq">2. Cumulative Frequency & Box-and-Whisker Plot</option>
+                            <option value="tree">3. Probability Tree & Venn Diagram Suite</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Interactive Stats Panels -->
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6 mb-12">
+                    
+                    <!-- Canvas Visualization Box -->
+                    <div class="lg:col-span-3 math-card p-4 flex flex-col items-center justify-center min-h-[460px] bg-slate-800 relative">
+                        <canvas id="statCanvas" width="600" height="420" class="bg-slate-900 rounded-xl border border-slate-700 w-full shadow-inner"></canvas>
+                        <div id="statCanvasMsg" class="mt-3 text-xs font-mono text-purple-300 text-center">
+                            Histogram plotting Frequency Density against Continuous Class Boundaries.
+                        </div>
+                    </div>
+
+                    <!-- Interactive Control Box -->
+                    <div class="lg:col-span-2 math-card p-6 flex flex-col justify-between overflow-y-auto max-h-[520px]">
+                        
+                        <!-- 1. HISTOGRAM INPUTS -->
+                        <div id="stats-panel-histogram" class="space-y-4">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">Unequal Class Intervals Data</h3>
+                            <p class="text-xs text-slate-400">Class width affects height! Frequency Density = Frequency / Class Width.</p>
+
+                            <div class="space-y-2 font-mono text-xs">
+                                <div class="grid grid-cols-4 gap-2 font-bold text-slate-400 uppercase border-b border-slate-700 pb-1 text-[11px]">
+                                    <div>Class</div><div class="text-center">Width</div><div>Freq (f)</div><div class="text-right">F.D.</div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 items-center">
+                                    <div class="text-slate-300">0 ≤ x < 10</div><div class="text-slate-500 text-center">10</div>
+                                    <div><input type="number" id="f1" value="15" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="fd1">1.50</div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 items-center">
+                                    <div class="text-slate-300">10 ≤ x < 30</div><div class="text-slate-500 text-center">20</div>
+                                    <div><input type="number" id="f2" value="40" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="fd2">2.00</div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 items-center">
+                                    <div class="text-slate-300">30 ≤ x < 40</div><div class="text-slate-500 text-center">10</div>
+                                    <div><input type="number" id="f3" value="35" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="fd3">3.50</div>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2 items-center">
+                                    <div class="text-slate-300">40 ≤ x < 60</div><div class="text-slate-500 text-center">20</div>
+                                    <div><input type="number" id="f4" value="20" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="fd4">1.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2. CUMULATIVE FREQUENCY INPUTS -->
+                        <div id="stats-panel-cumfreq" class="space-y-4 hidden">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">Cumulative Frequency & Quartiles</h3>
+                            <p class="text-xs text-slate-400">Generates the Cumulative Frequency Ogive and aligns a matching Box Plot below!</p>
+                            
+                            <div class="space-y-2 font-mono text-xs">
+                                <div class="grid grid-cols-3 gap-2 font-bold text-slate-400 uppercase border-b border-slate-700 pb-1 text-[11px]">
+                                    <div>Upper Bound</div><div>Freq (f)</div><div class="text-right">Cum. Freq (F)</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 items-center">
+                                    <div class="text-slate-300">x = 10</div>
+                                    <div><input type="number" id="cf_f1" value="12" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="cf_val1">12</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 items-center">
+                                    <div class="text-slate-300">x = 20</div>
+                                    <div><input type="number" id="cf_f2" value="28" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="cf_val2">40</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 items-center">
+                                    <div class="text-slate-300">x = 30</div>
+                                    <div><input type="number" id="cf_f3" value="35" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="cf_val3">75</div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 items-center">
+                                    <div class="text-slate-300">x = 40</div>
+                                    <div><input type="number" id="cf_f4" value="25" class="w-full bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-center font-mono" oninput="drawStatsCanvas()"></div>
+                                    <div class="text-right text-purple-400 font-bold" id="cf_val4">100</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. PROBABILITY TREE INPUTS -->
+                        <div id="stats-panel-tree" class="space-y-4 hidden">
+                            <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-2">Tree Diagram & Conditional Probability</h3>
+                            <p class="text-xs text-slate-400">Bag contains Red and Blue marbles. Select 2 items with or without replacement.</p>
+
+                            <div class="space-y-3 font-mono text-xs">
+                                <div>
+                                    <label class="block text-slate-400 font-bold mb-1">Red Marbles (R)</label>
+                                    <input type="number" id="prob_red" value="6" min="1" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-white text-center font-mono" oninput="drawStatsCanvas()">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 font-bold mb-1">Blue Marbles (B)</label>
+                                    <input type="number" id="prob_blue" value="4" min="1" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-white text-center font-mono" oninput="drawStatsCanvas()">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 font-bold mb-1">Replacement Condition</label>
+                                    <select id="prob_replace" class="w-full bg-slate-900 border border-slate-700 rounded p-2 text-purple-400 font-bold outline-none" onchange="drawStatsCanvas()">
+                                        <option value="without">WITHOUT Replacement (Conditional)</option>
+                                        <option value="with">WITH Replacement (Independent)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC OUTPUT STATS BOX -->
+                        <div class="p-4 bg-slate-900 rounded-xl border border-purple-500/30 font-mono text-xs text-slate-300 space-y-1.5" id="statsDynamicSummary">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+
+                        <button onclick="drawStatsCanvas()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg transition-colors mt-2">
+                            Update Analysis & Plot
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deep Theory Section: Exhaustive Cambridge Syllabus D 4024 Coverage -->
+                <div class="mb-12 space-y-8">
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Exhaustive Syllabus Guide: Statistics & Probability (4024)</h3>
+
+                    <!-- MODULE 1: DATA TYPES & REPRESENTATIONS -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-database"></i> 1. Classification of Data & Representation Diagrams</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Statistical data is categorized based on its numerical structure. Choosing the correct diagram depends on whether data is categorical, discrete, or continuous.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 text-xs">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Discrete Data</h5>
+                                <p class="text-slate-300">Data that takes specific, distinct values (usually counts). Example: number of children in a family ($0, 1, 2, 3$). Represented using tally tables, bar charts with gaps, or stem-and-leaf plots.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Continuous Data</h5>
+                                <p class="text-slate-300">Data that can take any value within a given continuous range (measurements). Example: height ($152.4\text{ cm}$), time ($12.8\text{ s}$). Represented using continuous histograms or cumulative frequency curves.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm text-slate-300">
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <span class="font-bold text-purple-400">Stem-and-Leaf Diagrams (Single & Back-to-Back)</span>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    Displays raw numerical data organized by place value. The <strong>Stem</strong> represents leading digits (e.g., tens) and the <strong>Leaves</strong> represent trailing digits (e.g., units). Leaves MUST be ordered from smallest to largest and evenly spaced.
+                                </p>
+                                <div class="mt-2 bg-slate-950 p-3 rounded font-mono text-xs text-purple-300">
+                                    <div>Key: 2 | 5 means 25 marks</div>
+                                    <div>Stem | Leaf</div>
+                                    <div>  1  | 0  2  5</div>
+                                    <div>  2  | 1  3  5  8  8</div>
+                                    <div>  3  | 0  4</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 p-4 rounded-lg border border-slate-700">
+                                <span class="font-bold text-purple-400">Pie Charts & Sector Angles</span>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    Shows relative proportions of a whole quantity ($360^\circ$).
+                                </p>
+                                <div class="formula-box text-xs">
+                                    $$\text{Angle of Sector } (\theta) = \frac{\text{Frequency of Category}}{\text{Total Frequency } (N)} \times 360^\circ$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE 2: HISTOGRAMS & FREQUENCY DENSITY -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-chart-column"></i> 2. Histograms with Unequal Class Widths</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">In Cambridge examinations, histograms are plotted for continuous data with variable class widths. Because bar widths differ, bar height MUST represent <strong>Frequency Density</strong> so that the physical <em>area</em> of each bar represents the actual frequency.</p>
+                        
+                        <div class="formula-box">
+                            $$\text{Frequency Density (F.D.)} = \frac{\text{Frequency}}{\text{Class Width}}$$
+                            $$\text{Frequency} = \text{Frequency Density} \times \text{Class Width} = \text{Area of Rectangle}$$
+                        </div>
+
+                        <div class="pro-tip">
+                            <strong>Histogram Golden Rule:</strong> Never plot raw frequency on the vertical axis if class widths are unequal! Bars touch with zero space between them because the scale is continuous.
+                        </div>
+                    </div>
+
+                    <!-- MODULE 3: MEASURES OF CENTRAL TENDENCY & DISPERSION -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-calculator"></i> 3. Measures of Central Tendency & Dispersion</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Averages describe the typical middle value of a dataset, while dispersion measures spread.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-2">Discrete / Ungrouped Mean</h5>
+                                <div class="font-mono text-slate-300 mb-2">$$\bar{x} = \frac{\sum x}{n} \quad \text{or} \quad \bar{x} = \frac{\sum (f \cdot x)}{\sum f}$$</div>
+                                <p class="text-slate-400">Sum of all values divided by total count.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-2">Grouped Frequency Mean Estimate</h5>
+                                <div class="font-mono text-slate-300 mb-2">$$\bar{x} \approx \frac{\sum (f \cdot m)}{\sum f}$$</div>
+                                <p class="text-slate-400">Where $m$ is the midpoint of each class: $m = \frac{\text{Lower Boundary} + \text{Upper Boundary}}{2}$.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Median</h5>
+                                <p class="text-slate-300">Middle value when data is arranged in ascending order. Position is $\frac{n+1}{2}$.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Mode & Modal Class</h5>
+                                <p class="text-slate-300">Mode is the most frequent individual value. For grouped data, <strong>Modal Class</strong> is the interval with the HIGHEST frequency density.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Range</h5>
+                                <p class="text-slate-300">$\text{Range} = \text{Maximum Value} - \text{Minimum Value}$. Measures total spread, but is sensitive to outliers.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE 4: CUMULATIVE FREQUENCY, QUARTILES, PERCENTILES & BOX PLOTS -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-chart-line"></i> 4. Cumulative Frequency, Quartiles, Percentiles & Box-and-Whisker Plots</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Cumulative frequency gives the running total of frequencies up to the upper boundary of each class interval.</p>
+                        
+                        <div class="space-y-4 text-xs text-slate-300">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2">
+                                <h5 class="text-purple-400 font-bold text-sm">Step-by-Step Cumulative Frequency Curve (Ogive)</h5>
+                                <ol class="list-decimal pl-5 space-y-1 text-slate-300">
+                                    <li>Construct a running total column $F$ by adding frequencies sequentially.</li>
+                                    <li>Plot points using the <strong>UPPER CLASS BOUNDARY</strong> on the horizontal $x$-axis against Cumulative Frequency $F$ on the vertical $y$-axis.</li>
+                                    <li>Start the curve at the lower boundary of the first class with $F = 0$.</li>
+                                    <li>Connect points with a smooth S-shaped curve (ogive).</li>
+                                </ol>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                                    <h5 class="text-purple-400 font-bold text-sm">Quartiles & IQR Formulas</h5>
+                                    <div>Total Cumulative Frequency = $N$</div>
+                                    <div><strong>Median ($Q_2$):</strong> $50\%$ level $\rightarrow y = 0.50 N$</div>
+                                    <div><strong>Lower Quartile ($Q_1$):</strong> $25\%$ level $\rightarrow y = 0.25 N$</div>
+                                    <div><strong>Upper Quartile ($Q_3$):</strong> $75\%$ level $\rightarrow y = 0.75 N$</div>
+                                    <div class="text-purple-300 font-bold pt-1 border-t border-slate-800">
+                                        $$\text{Interquartile Range (IQR)} = Q_3 - Q_1$$
+                                    </div>
+                                </div>
+
+                                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                                    <h5 class="text-purple-400 font-bold text-sm">Percentiles & Box Plots</h5>
+                                    <div><strong>$k$-th Percentile ($P_k$):</strong> Read $x$-value at $y = \frac{k}{100} N$.</div>
+                                    <div><strong>Box-and-Whisker Plot:</strong> Constructed on a continuous horizontal line using the 5-Number Summary:</div>
+                                    <div class="font-mono text-purple-300">[\text{Min}, Q_1, Q_2, Q_3, \text{Max}]</div>
+                                    <p class="text-slate-400 text-[11px] pt-1">Box spans from $Q_1$ to $Q_3$, vertical line inside at $Q_2$, whiskers extend to Min and Max.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pro-tip">
+                            <strong>Comparing Distributions (Exam Command Word: "Compare"):</strong> You must make TWO explicit comparative statements in context:
+                            <br>1. <strong>Compare Averages:</strong> Compare Medians ($Q_2$). High median implies higher overall performance/score.
+                            <br>2. <strong>Compare Consistency:</strong> Compare Interquartile Ranges ($\text{IQR}$). Smaller $\text{IQR}$ implies lower variation and greater consistency!
+                        </div>
+                    </div>
+
+                    <!-- MODULE 5: SCATTER DIAGRAMS & CORRELATION -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-braille"></i> 5. Scatter Diagrams, Correlation & Line of Best Fit</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Scatter plots show the relationship between two continuous variables (bivariate data).</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs mb-4">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                                <h5 class="text-purple-400 font-bold mb-1">Positive Correlation</h5>
+                                <p class="text-slate-300">As $x$ increases, $y$ increases. Points slope upwards from left to right.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                                <h5 class="text-purple-400 font-bold mb-1">Negative Correlation</h5>
+                                <p class="text-slate-300">As $x$ increases, $y$ decreases. Points slope downwards from left to right.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-center">
+                                <h5 class="text-purple-400 font-bold mb-1">Zero / No Correlation</h5>
+                                <p class="text-slate-300">Points scattered randomly. No linear pattern exists between $x$ and $y$.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-xs space-y-2 text-slate-300">
+                            <span class="font-bold text-purple-400 text-sm">Line of Best Fit & Prediction Rules</span>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Draw a single straight line that follows the trend, balancing equal numbers of points above and below the line.</li>
+                                <li>The line MUST pass through the mean point $(\bar{x}, \bar{y})$.</li>
+                                <li><strong>Interpolation:</strong> Predicting values <em>within</em> the range of given data (reliable).</li>
+                                <li><strong>Extrapolation:</strong> Extending the line <em>beyond</em> data limits (unreliable and often unrealistic).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- MODULE 6: PROBABILITY FOUNDATIONS & SINGLE EVENTS -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-dice"></i> 6. Probability Scale, Theoretical & Experimental Probability</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Probability measures the likelihood of an event occurring, expressed as a fraction, decimal, or percentage.</p>
+                        
+                        <div class="formula-box text-xs">
+                            $$0 \le P(A) \le 1, \quad P(\text{Impossible}) = 0, \quad P(\text{Certain}) = 1$$
+                            $$P(A) = \frac{\text{Number of Favorable Outcomes } n(A)}{\text{Total Number of Possible Outcomes } n(S)}$$
+                            $$\text{Complementary Rule: } P(A') = 1 - P(A)$$
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs my-3">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Experimental Probability (Relative Frequency)</h5>
+                                <div class="font-mono text-slate-300 mb-1">$$\text{Relative Frequency} = \frac{\text{Observed Frequency}}{\text{Total Number of Trials}}$$</div>
+                                <p class="text-slate-400">As trial count increases, experimental probability approaches theoretical probability.</p>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-1">Expected Frequency Formula</h5>
+                                <div class="font-mono text-slate-300 mb-1">$$\text{Expected Value} = P(A) \times N$$</div>
+                                <p class="text-slate-400">Where $N$ is the total number of future trials performed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODULE 7: COMBINED EVENTS, TREE DIAGRAMS & CONDITIONAL PROBABILITY -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-sitemap"></i> 7. Combined Events, Tree Diagrams & Conditional Probability</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Handling sequential or multi-stage probability problems using probability rules and tree diagrams.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-2">Mutually Exclusive Events (OR Rule)</h5>
+                                <p class="text-slate-300 mb-2">Events that CANNOT happen simultaneously.</p>
+                                <div class="font-mono text-purple-300">$$P(A \text{ or } B) = P(A) + P(B)$$</div>
+                            </div>
+                            <div class="bg-slate-900 p-4 rounded-xl border border-slate-700">
+                                <h5 class="text-purple-400 font-bold mb-2">Independent Events (AND Rule)</h5>
+                                <p class="text-slate-300 mb-2">Outcome of event A does NOT affect event B.</p>
+                                <div class="font-mono text-purple-300">$$P(A \text{ and } B) = P(A) \times P(B)$$</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 text-xs text-slate-300 space-y-2">
+                            <span class="font-bold text-purple-400 text-sm">Tree Diagram Rules & Replacement Conditions</span>
+                            <ul class="list-decimal pl-5 space-y-1.5">
+                                <li><strong>Branch Probabilities:</strong> Probabilities along each set of branches radiating from a point MUST sum to 1.</li>
+                                <li><strong>Along the Branches (AND):</strong> MULTIPLY probabilities along consecutive branches to find pathway probability.</li>
+                                <li><strong>Across Pathways (OR):</strong> ADD probabilities of all successful separate branches.</li>
+                                <li><strong>Selection WITH Replacement:</strong> Probabilities remain CONSTANT for every trial.</li>
+                                <li><strong>Selection WITHOUT Replacement (Conditional):</strong> Total outcomes drop by 1 on second stage ($N - 1$), and numerator drops by 1 if same outcome was previously selected!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- MODULE 8: VENN DIAGRAMS & SET PROBABILITY -->
+                    <div class="theory-box">
+                        <div class="theory-title text-purple-300"><i class="fas fa-circle-nodes"></i> 8. Venn Diagrams & Set Probability Notation</div>
+                        <p class="text-slate-300 leading-relaxed mb-4">Expressing probability using set notation and regions on Venn diagrams.</p>
+                        
+                        <div class="formula-box text-xs">
+                            $$P(A \cap B) = P(\text{Both } A \text{ and } B) \quad \text{[Intersection]}$$
+                            $$P(A \cup B) = P(A \text{ or } B \text{ or Both}) \quad \text{[Union]}$$
+                            $$P(A') = P(\text{Not } A) = 1 - P(A)$$
+                            $$\text{General Addition Rule: } P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-2xl font-bold mb-6 text-white border-b border-slate-700 pb-3">Worked Examples: Statistics & Probability (Syllabus D 4024)</h3>
+                    <div id="stats-examples"></div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-auto border-t border-slate-800 bg-slate-900 py-8 text-center text-slate-500 text-sm">
+            <p>Made by <span class="font-bold text-brand-500">K210209♤ Studios</span></p>
+            <p class="mt-2 text-xs max-w-xl mx-auto">Designed specifically for Cambridge O-Level Mathematics (Syllabus D) 4024.</p>
+        </footer>
+    </main>
+
+    <!-- EXAMPLES DATA & LOGIC -->
+    <script>
+        const mathExamples = {
+            graphs: [
+                { diff: 'Easy', q: 'Find the gradient and y-intercept of the line \\( 3y + 6x = 12 \\).', a: 'Rearrange to \\( y = mx + c \\):<br>\\( 3y = -6x + 12 \\)<br>\\( y = -2x + 4 \\)<br><strong>Gradient (m) = -2, y-intercept (c) = 4</strong>' },
+                { diff: 'Medium', q: 'Express \\( x^2 - 6x + 11 \\) in the form \\( (x - p)^2 + q \\) and state the minimum value.', a: 'Half of -6 is -3.<br>\\( (x - 3)^2 = x^2 - 6x + 9 \\).<br>So \\( x^2 - 6x + 11 = (x - 3)^2 - 9 + 11 = (x - 3)^2 + 2 \\).<br><strong>Minimum value is 2 when x = 3.</strong>' },
+                { diff: 'Hard', q: 'Solve the simultaneous equations: \\( y = x^2 - 3x \\) and \\( y = 2x - 6 \\).', a: 'Equate them: \\( x^2 - 3x = 2x - 6 \\)<br>\\( x^2 - 5x + 6 = 0 \\)<br>\\( (x-2)(x-3) = 0 \\) so x=2 or x=3.<br>Substitute back: if x=2, y=-2. If x=3, y=0.<br><strong>Intersections: (2, -2) and (3, 0)</strong>' }
+            ],
+            kinematics: [
+                { diff: 'Easy', q: 'A car travels at a constant speed of 25 m/s for 12 seconds. Calculate the distance travelled.', a: 'Distance = Speed × Time<br>\\( 25 \\times 12 = 300 \\)<br><strong>Distance = 300 meters</strong>' },
+                { diff: 'Medium', q: 'On a speed-time graph, a car accelerates from rest to 16 m/s in 8 seconds. Find its acceleration.', a: 'Acceleration = Gradient = \\( \\frac{\\Delta v}{\\Delta t} \\)<br>\\( a = \\frac{16 - 0}{8} = \\frac{16}{8} \\)<br><strong>Acceleration = 2 m/s²</strong>' },
+                { diff: 'Hard', q: 'A train accelerates from 5 m/s to 25 m/s in 10s, travels at 25 m/s for 30s, then decelerates to a stop in 15s. Find total distance.', a: 'Split into 3 sections under speed-time graph:<br>1. Trapezium: \\( \\frac{5+25}{2} \\times 10 = 150 \\) m<br>2. Rectangle: \\( 25 \\times 30 = 750 \\) m<br>3. Triangle: \\( 0.5 \\times 15 \\times 25 = 187.5 \\) m<br>Total = 150 + 750 + 187.5 = <strong>1087.5 meters</strong>' }
+            ],
+            trig: [
+                { diff: 'Easy', q: 'Find the hypotenuse of a right-angled triangle with sides 5cm and 12cm.', a: 'Pythagoras: \\( c^2 = a^2 + b^2 = 5^2 + 12^2 = 25 + 144 = 169 \\)<br><strong>c = 13 cm</strong>' },
+                { diff: 'Medium', q: 'Find the angle of depression from a 20m cliff to a boat 30m away from the base.', a: 'Angle of depression equals angle of elevation from boat (Z-angles).<br>Right triangle: Opp = 20, Adj = 30.<br>\\( \\tan \\theta = \\frac{20}{30} \\)<br>\\( \\theta = \\tan^{-1}(\\frac{2}{3}) \\)<br><strong>\\( \\theta = 33.7° \\)</strong>' },
+                { diff: 'Hard', q: 'A cuboid has dimensions 4cm, 5cm, and 12cm height. Find the angle the space diagonal makes with the base.', a: 'Step 1: Find Base diagonal = \\( \\sqrt{4^2+5^2} = \\sqrt{41} \\).<br>Step 2: Space diagonal right triangle with height 12.<br>\\( \\tan \\theta = \\frac{12}{\\sqrt{41}} \\approx 1.874 \\).<br><strong>Angle = 61.9°</strong>' }
+            ],
+            vectors: [
+                { diff: 'Easy', q: 'Given \\( \\mathbf{p} = \\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix} \\) and \\( \\mathbf{q} = \\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix} \\), find \\( 2\\mathbf{p} + \\mathbf{q} \\).', a: '\\( 2\\begin{pmatrix} 3 \\\\ -2 \\end{pmatrix} + \\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ -4 \\end{pmatrix} + \\begin{pmatrix} 1 \\\\ 5 \\end{pmatrix} \\).<br><strong>= \\( \\begin{pmatrix} 7 \\\\ 1 \\end{pmatrix} \\)</strong>' },
+                { diff: 'Medium', q: 'Show that \\( \\mathbf{u} = \\begin{pmatrix} -2 \\\\ 5 \\end{pmatrix} \\) and \\( \\mathbf{v} = \\begin{pmatrix} 6 \\\\ -15 \\end{pmatrix} \\) are parallel.', a: '\\( \\mathbf{v} = -3 \\times \\mathbf{u} \\).<br><strong>Since one is a scalar multiple of the other, they are parallel.</strong>' },
+                { diff: 'Hard', q: 'Prove points P, Q, and R are collinear given \\( \\mathbf{PQ} = 3\\mathbf{a} + 2\\mathbf{b} \\) and \\( \\mathbf{QR} = 6\\mathbf{a} + 4\\mathbf{b} \\).', a: '\\( \\mathbf{QR} = 2\\mathbf{PQ} \\).<br><strong>Since they share point Q and are parallel, they form a straight line.</strong>' }
+            ],
+            stats: [
+                { diff: 'Easy', q: 'A stem-and-leaf diagram records test scores for 11 students: <br>Stem 1 | 2 5 8<br>Stem 2 | 1 4 4 7 9<br>Stem 3 | 0 2 5<br>(Key: 1|2 = 12 marks). Find the Mode, Median, and Range.', a: 'Data ordered: 12, 15, 18, 21, 24, 24, 27, 29, 30, 32, 35.<br>1. <strong>Mode:</strong> 24 (appears twice).<br>2. <strong>Median:</strong> Position = \\( \\frac{11+1}{2} = 6 \\)th term = <strong>24</strong>.<br>3. <strong>Range:</strong> \\( 35 - 12 = \\) <strong>23 marks</strong>.' },
+                { diff: 'Easy', q: 'A pie chart shows favorite subjects of 120 students. The sector for Mathematics has an angle of \\( 108^\circ \\). How many students chose Mathematics?', a: 'Fraction of pie chart = \\( \\frac{108^\circ}{360^\circ} = 0.3 \\).<br>Number of students = \\( 0.3 \\times 120 = \\) <strong>36 students</strong>.' },
+                { diff: 'Medium', q: 'The table shows time taken \\( t \\) (mins) to complete a puzzle:<br>Interval \\( 0 \\le t < 10 \\) (freq 8), \\( 10 \\le t < 20 \\) (freq 14), \\( 20 \\le t < 40 \\) (freq 18). Calculate an estimate of the mean time.', a: 'Find midpoints \\( m \\):<br>1. \\( 0 \\le t < 10 \\): \\( m = 5 \\), \\( f \\cdot m = 8 \\times 5 = 40 \\)<br>2. \\( 10 \\le t < 20 \\): \\( m = 15 \\), \\( f \\cdot m = 14 \\times 15 = 210 \\)<br>3. \\( 20 \\le t < 40 \\): \\( m = 30 \\), \\( f \\cdot m = 18 \\times 30 = 540 \\)<br>Sum of \\( f \\cdot m = 40 + 210 + 540 = 790 \\). Total \\( N = 8 + 14 + 18 = 40 \\).<br>Estimated Mean = \\( \\frac{790}{40} = \\) <strong>19.75 minutes</strong>.' },
+                { diff: 'Medium', q: 'In a histogram, the class interval \\( 20 \\le x < 50 \\) has a frequency of 45. Calculate its Frequency Density.', a: 'Class Width = \\( 50 - 20 = 30 \\).<br>Frequency Density = \\( \\frac{\\text{Frequency}}{\\text{Class Width}} = \\frac{45}{30} = \\) <strong>1.5</strong>.' },
+                { diff: 'Hard', q: 'A cumulative frequency curve for 80 students\' heights gives: \\( Q_1 = 152 \\text{ cm} \\), Median \\( Q_2 = 161 \\text{ cm} \\), \\( Q_3 = 170 \\text{ cm} \\). Find the Interquartile Range and the 80th percentile position.', a: '1. \\( \\text{IQR} = Q_3 - Q_1 = 170 - 152 = \\) <strong>18 cm</strong>.<br>2. 80th percentile position on vertical axis = \\( 0.80 \\times 80 = \\) <strong>64th student</strong> (read corresponding height on horizontal x-axis).' },
+                { diff: 'Hard', q: 'Class A has Median = 68%, IQR = 8%. Class B has Median = 72%, IQR = 15%. Compare the performances of Class A and Class B.', a: '<strong>Comparison 1 (Average):</strong> Class B performed better overall because its median score (72%) is higher than Class A (68%).<br><strong>Comparison 2 (Consistency):</strong> Class A was more consistent in scores because its Interquartile Range (8%) is smaller than Class B (15%).' },
+                { diff: 'Hard', q: 'A bag contains 5 Red and 3 Green sweets. Two sweets are picked at random WITHOUT replacement. Calculate the probability of picking at least one Red sweet.', a: 'Use complement rule: \\( P(\\text{at least 1 Red}) = 1 - P(\\text{No Red sweets}) = 1 - P(\\text{Both Green}) \\).<br>\\( P(\\text{Green}_1) = \\frac{3}{8} \\). Without replacement: \\( P(\\text{Green}_2) = \\frac{2}{7} \\).<br>\\( P(\\text{Both Green}) = \\frac{3}{8} \\times \\frac{2}{7} = \\frac{6}{56} \\).<br>\\( P(\\text{at least 1 Red}) = 1 - \\frac{6}{56} = \\frac{50}{56} = \\) <strong>25/28 (or 0.893)</strong>.' },
+                { diff: 'Challenge', q: 'In a class of 30 students, 18 study Physics (P), 15 study Chemistry (C), and 3 study neither. Find \\( P(P \\cap C) \\) and \\( P(P \\cup C) \\).', a: 'Students studying at least one subject = \\( 30 - 3 = 27 \\), so \\( n(P \\cup C) = 27 \\).<br>Using General Addition Rule: \\( n(P \\cup C) = n(P) + n(C) - n(P \\cap C) \\)<br>\\( 27 = 18 + 15 - n(P \\cap C) \\implies 27 = 33 - n(P \\cap C) \\implies n(P \\cap C) = 6 \\).<br>1. \\( P(P \\cap C) = \\frac{6}{30} = \\) <strong>1/5 (or 0.20)</strong>.<br>2. \\( P(P \\cup C) = \\frac{27}{30} = \\) <strong>9/10 (or 0.90)</strong>.' }
+            ]
+        };
+
+        function renderExamples() {
+            Object.keys(mathExamples).forEach(tab => {
+                let container = document.getElementById(`${tab}-examples`);
+                if(!container) return;
+                let html = '<div class="space-y-3">';
+                mathExamples[tab].forEach((ex, idx) => {
+                    let color = ex.diff === 'Easy' ? 'green' : (ex.diff === 'Medium' ? 'amber' : (ex.diff === 'Hard' ? 'purple' : 'red'));
+                    html += `
+                    <div class="math-card border-l-4 border-l-${color}-500 overflow-hidden">
+                        <button class="w-full text-left p-4 bg-slate-800 hover:bg-slate-700 focus:outline-none flex justify-between items-center transition-colors" onclick="this.nextElementSibling.classList.toggle('expanded')">
+                            <span class="font-semibold text-white"><span class="text-${color}-400 text-xs uppercase tracking-wider mr-2">[${ex.diff}]</span> ${ex.q}</span>
+                            <i class="fas fa-chevron-down text-slate-400"></i>
+                        </button>
+                        <div class="example-accordion-content bg-slate-900 border-t border-slate-700">
+                            <div class="p-4 text-slate-300 text-sm font-mono leading-relaxed">
+                                ${ex.a}
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                html += '</div>';
+                container.innerHTML = html;
+            });
+            if (window.renderMathInElement) {
+                renderMathInElement(document.body, { 
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // --- NAVIGATION & INIT ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-700', 'text-white');
+                if (btn.dataset.target === tabId) btn.classList.add('bg-slate-700', 'text-white');
+            });
+            
+            if (window.innerWidth < 1024) document.getElementById('sidebar').classList.add('sidebar-closed');
+
+            if(tabId === 'graphs') { updateGraphUI(); solveCompletingSquare(); }
+            if(tabId === 'kinematics') renderKinematicsGraph('speed');
+            if(tabId === 'trig') calculateTrig();
+            if(tabId === 'vectors') drawVectors();
+            if(tabId === 'stats') { updateStatsUI(); drawStatsCanvas(); }
+        }
+
+        document.getElementById('hamburgerBtn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('sidebar-closed');
+            sidebar.classList.toggle('sidebar-open');
+        });
+
+        // --- COMPLETING THE SQUARE SOLVER ---
+        function solveCompletingSquare() {
+            let a = parseFloat(document.getElementById('cts_a').value) || 1;
+            let b = parseFloat(document.getElementById('cts_b').value) || 0;
+            let c = parseFloat(document.getElementById('cts_c').value) || 0;
+
+            let p = b / (2 * a);
+            let q = c - a * (p * p);
+
+            let pSign = p >= 0 ? `+ ${p.toFixed(2)}` : `- ${Math.abs(p).toFixed(2)}`;
+            let qSign = q >= 0 ? `+ ${q.toFixed(2)}` : `- ${Math.abs(q).toFixed(2)}`;
+            if(a === 1) a = '';
+
+            let minOrMax = parseFloat(document.getElementById('cts_a').value) >= 0 ? 'Minimum' : 'Maximum';
+            let vertexX = -p;
+            let vertexY = q;
+
+            let html = `
+                <div class="text-blue-400 font-bold mb-2">Vertex Form: \\( ${a === '' ? '' : a}(x ${pSign})^2 ${qSign} \\)</div>
+                <div class="text-slate-300 text-xs space-y-1">
+                    <div>Turning Point (Vertex): <span class="text-white font-bold">(${vertexX.toFixed(2)}, ${vertexY.toFixed(2)})</span></div>
+                    <div>Axis of Symmetry: <span class="text-white font-bold">x = ${vertexX.toFixed(2)}</span></div>
+                    <div>${minOrMax} Value: <span class="text-white font-bold">${vertexY.toFixed(2)}</span></div>
+                </div>
+            `;
+            document.getElementById('cts_output').innerHTML = html;
+            if (window.renderMathInElement) {
+                renderMathInElement(document.getElementById('cts_output'), { delimiters: [{left: '\\(', right: '\\)', display: false}] });
+            }
+        }
+
+        // --- KINEMATICS GRAPH RENDERER & SWITCHER ---
+        let currentKinematicView = 'speed';
+        function setKinematicView(view) {
+            currentKinematicView = view;
+            renderKinematicsGraph(view);
+        }
+
+        function renderKinematicsGraph(type) {
+            const canvas = document.getElementById('kinematicCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            document.getElementById('kinematicGraphTitle').innerText = type === 'speed' ? 'Speed-Time Graph (Velocity-Time)' : 'Distance-Time Graph';
+
+            // Axes
+            ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(60, h - 50); ctx.lineTo(w - 40, h - 50); ctx.stroke(); // Time axis
+            ctx.beginPath(); ctx.moveTo(60, h - 50); ctx.lineTo(60, 40); ctx.stroke(); // Vertical axis
+
+            ctx.fillStyle = '#94a3b8'; ctx.font = '12px Inter';
+            ctx.fillText('Time (s)', w - 70, h - 25);
+            ctx.save(); ctx.translate(25, h / 2); ctx.rotate(-Math.PI / 2);
+            ctx.fillText(type === 'speed' ? 'Speed (m/s)' : 'Distance (m)', -45, 0); ctx.restore();
+
+            if (type === 'speed') {
+                const pts = [
+                    {x: 60, y: h - 50},
+                    {x: 180, y: h - 170},
+                    {x: 420, y: h - 170},
+                    {x: 660, y: h - 50}
+                ];
+
+                ctx.fillStyle = 'rgba(99, 102, 241, 0.2)';
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                pts.forEach(p => ctx.lineTo(p.x, p.y));
+                ctx.lineTo(pts[3].x, h - 50);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#818cf8'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                pts.forEach(p => ctx.lineTo(p.x, p.y));
+                ctx.stroke();
+
+                pts.forEach(p => {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+                });
+            } else {
+                ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(60, h - 50);
+                for(let t = 0; t <= 50; t += 1) {
+                    let dist = 0;
+                    if(t <= 10) dist = 0.5 * (20/10) * t * t;
+                    else if(t <= 30) dist = 100 + 20 * (t - 10);
+                    else dist = 500 + 20 * (t - 30) - 0.5 * (20/20) * Math.pow(t - 30, 2);
+
+                    let px = 60 + (t / 50) * 600;
+                    let py = (h - 50) - (dist / 750) * 320;
+                    if(t === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.stroke();
+            }
+        }
+
+        // --- FULLY INTERACTIVE 3D ROTATABLE & ZOOMABLE TRIGONOMETRY ENGINE ---
+        let rotX = 0.5, rotY = 0.8;
+        let trigZoom = 0.4; // Default setting: 60% unzoomed of current default display
+        let isDragging = false, lastMouseX = 0, lastMouseY = 0;
+        let autoRotate = false, autoRotateId = null;
+        let initialPinchDist = null;
+
+        const trigCanvas = document.getElementById('trigCanvas');
+
+        // Mouse Drag to Rotate
+        trigCanvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+        });
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            let dx = e.clientX - lastMouseX;
+            let dy = e.clientY - lastMouseY;
+            rotY += dx * 0.012;
+            rotX += dy * 0.012;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                calculateTrig();
+            }
+        });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+
+        // Wheel Scroll to Zoom Freely
+        trigCanvas.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            if (e.deltaY < 0) {
+                trigZoom = Math.min(trigZoom * 1.15, 3.0);
+            } else {
+                trigZoom = Math.max(trigZoom / 1.15, 0.1);
+            }
+            updateZoomDisplay();
+            if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                calculateTrig();
+            }
+        }, { passive: false });
+
+        // Touch Interaction (Rotate + Pinch-to-Zoom)
+        trigCanvas.addEventListener('touchstart', (e) => {
+            if(e.touches.length === 2) {
+                initialPinchDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+            } else if(e.touches.length === 1) {
+                isDragging = true;
+                lastMouseX = e.touches[0].clientX;
+                lastMouseY = e.touches[0].clientY;
+            }
+        });
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2 && initialPinchDist) {
+                e.preventDefault();
+                let dist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                let factor = dist / initialPinchDist;
+                trigZoom = Math.min(Math.max(trigZoom * factor, 0.1), 3.0);
+                initialPinchDist = dist;
+                updateZoomDisplay();
+                if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                    calculateTrig();
+                }
+            } else if (isDragging && e.touches.length === 1) {
+                let dx = e.touches[0].clientX - lastMouseX;
+                let dy = e.touches[0].clientY - lastMouseY;
+                rotY += dx * 0.012;
+                rotX += dy * 0.012;
+                lastMouseX = e.touches[0].clientX;
+                lastMouseY = e.touches[0].clientY;
+                if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                    calculateTrig();
+                }
+            }
+        }, { passive: false });
+        window.addEventListener('touchend', () => { 
+            isDragging = false; 
+            initialPinchDist = null; 
+        });
+
+        function changeZoom(amount) {
+            trigZoom = Math.min(Math.max(trigZoom + amount, 0.1), 3.0);
+            updateZoomDisplay();
+            if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                calculateTrig();
+            }
+        }
+
+        function resetZoom() {
+            trigZoom = 0.4; // 60% unzoomed baseline
+            updateZoomDisplay();
+            if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                calculateTrig();
+            }
+        }
+
+        function updateZoomDisplay() {
+            const zd = document.getElementById('zoomDisplay');
+            if(zd) zd.innerText = `${Math.round(trigZoom * 100)}%`;
+        }
+
+        function toggleAutoRotate() {
+            autoRotate = !autoRotate;
+            const btn = document.getElementById('autoRotateBtn');
+            if(autoRotate) {
+                btn.innerHTML = '<i class="fas fa-pause mr-1"></i> Auto-Rotate: ON';
+                btn.classList.add('bg-emerald-600', 'text-white');
+                autoRotateId = setInterval(() => {
+                    rotY += 0.02;
+                    if(document.getElementById('trig').classList.contains('active') && document.getElementById('trigMode').value === '3d') {
+                        calculateTrig();
+                    }
+                }, 30);
+            } else {
+                btn.innerHTML = '<i class="fas fa-play mr-1"></i> Auto-Rotate: OFF';
+                btn.classList.remove('bg-emerald-600', 'text-white');
+                clearInterval(autoRotateId);
+            }
+        }
+
+        function updateTrigUI() {
+            const mode = document.getElementById('trigMode').value;
+            document.getElementById('panel-3d').classList.add('hidden');
+            document.getElementById('panel-right').classList.add('hidden');
+            document.getElementById('panel-general').classList.add('hidden');
+
+            if(mode === '3d') {
+                document.getElementById('panel-3d').classList.remove('hidden');
+                update3DInputs();
+            }
+            if(mode === 'right') document.getElementById('panel-right').classList.remove('hidden');
+            if(mode === 'general') document.getElementById('panel-general').classList.remove('hidden');
+            
+            calculateTrig();
+        }
+
+        function update3DInputs() {
+            const shape = document.getElementById('shape3DType').value;
+            document.getElementById('inputs-cuboid').classList.add('hidden');
+            document.getElementById('inputs-pyramid').classList.add('hidden');
+            document.getElementById('inputs-prism').classList.add('hidden');
+            document.getElementById('inputs-' + shape).classList.remove('hidden');
+        }
+
+        document.getElementById('shape3DType').addEventListener('change', () => {
+            update3DInputs();
+            calculateTrig();
+        });
+
+        function rotateAndProject(x, y, z, scale, cx, cy) {
+            let effScale = scale * trigZoom;
+            let x1 = x * Math.cos(rotY) + z * Math.sin(rotY);
+            let z1 = -x * Math.sin(rotY) + z * Math.cos(rotY);
+            let y1 = y;
+
+            let y2 = y1 * Math.cos(rotX) - z1 * Math.sin(rotX);
+            let z2 = y1 * Math.sin(rotX) + z1 * Math.cos(rotX);
+            let x2 = x1;
+
+            let perspective = 450 / (450 + z2 + 220);
+            let u = cx + x2 * effScale * perspective;
+            let v = cy - y2 * effScale * perspective;
+            return { u, v };
+        }
+
+        function calculateTrig() {
+            const mode = document.getElementById('trigMode').value;
+            const res = document.getElementById('trigResults');
+            const canvas = document.getElementById('trigCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (mode === '3d') {
+                const shape = document.getElementById('shape3DType').value;
+                const cx = w/2, cy = h/2 + 20;
+
+                if (shape === 'cuboid') {
+                    let len = parseFloat(document.getElementById('c_len').value) || 8;
+                    let wid = parseFloat(document.getElementById('c_wid').value) || 6;
+                    let hgt = parseFloat(document.getElementById('c_hgt').value) || 5;
+
+                    let baseDiag = Math.sqrt(len*len + wid*wid);
+                    let spaceDiag = Math.sqrt(baseDiag*baseDiag + hgt*hgt);
+                    let angle = Math.atan(hgt/baseDiag) * (180/Math.PI);
+
+                    res.innerHTML = `
+                        <div class="mb-1 text-emerald-300">1. Base Diagonal: \\( \\sqrt{${len}^2+${wid}^2} \\) = <strong>${baseDiag.toFixed(2)}</strong></div>
+                        <div class="mb-1 text-emerald-300">2. Space Diagonal Angle</div>
+                        <div class="text-white font-bold bg-emerald-900/40 py-1 rounded inline-block px-2">\\( \\tan^{-1}(${hgt}/${baseDiag.toFixed(2)}) \\) = ${angle.toFixed(1)}°</div>
+                    `;
+
+                    let scale = Math.min(w/(len+wid+2), h/(hgt+len+wid+2)) * 16;
+                    let hx = len/2, hz = wid/2, hh = hgt/2;
+                    
+                    let v = [
+                        rotateAndProject(hx, -hh, -hz, scale, cx, cy),
+                        rotateAndProject(hx, -hh, hz, scale, cx, cy),
+                        rotateAndProject(-hx, -hh, hz, scale, cx, cy),
+                        rotateAndProject(-hx, -hh, -hz, scale, cx, cy),
+                        rotateAndProject(hx, hh, -hz, scale, cx, cy),
+                        rotateAndProject(hx, hh, hz, scale, cx, cy),
+                        rotateAndProject(-hx, hh, hz, scale, cx, cy),
+                        rotateAndProject(-hx, hh, -hz, scale, cx, cy)
+                    ];
+
+                    // Cutting plane fill
+                    ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+                    ctx.beginPath();
+                    ctx.moveTo(v[3].u, v[3].v);
+                    ctx.lineTo(v[1].u, v[1].v);
+                    ctx.lineTo(v[5].u, v[5].v);
+                    ctx.closePath(); ctx.fill();
+
+                    // Wireframe
+                    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+                    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+                    edges.forEach(e => {
+                        ctx.beginPath(); ctx.moveTo(v[e[0]].u, v[e[0]].v); ctx.lineTo(v[e[1]].u, v[e[1]].v); ctx.stroke();
+                    });
+
+                    // Highlight space diagonal
+                    ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3.5;
+                    ctx.beginPath(); ctx.moveTo(v[3].u, v[3].v); ctx.lineTo(v[1].u, v[1].v); ctx.lineTo(v[5].u, v[5].v); ctx.closePath(); ctx.stroke();
+
+                    // Vertex dots
+                    v.forEach(pt => {
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.beginPath(); ctx.arc(pt.u, pt.v, 3.5, 0, Math.PI*2); ctx.fill();
+                    });
+
+                    document.getElementById('trigMsgBox').innerHTML = 'Interactive 3D Cuboid Model (60% unzoomed default, scroll/buttons to adjust zoom)';
+                }
+                else if (shape === 'pyramid') {
+                    let base = parseFloat(document.getElementById('p_base').value) || 10;
+                    let hgt = parseFloat(document.getElementById('p_hgt').value) || 12;
+                    let halfDiag = Math.sqrt(base*base + base*base)/2;
+                    let angle = Math.atan(hgt/halfDiag) * (180/Math.PI);
+
+                    res.innerHTML = `
+                        <div class="mb-1 text-emerald-300">1. Half Base Diagonal = <strong>${halfDiag.toFixed(2)}</strong></div>
+                        <div class="mb-1 text-emerald-300">2. Slant Edge Angle</div>
+                        <div class="text-white font-bold bg-emerald-900/40 py-1 rounded inline-block px-2">\\( \\tan^{-1}(${hgt}/${halfDiag.toFixed(2)}) \\) = ${angle.toFixed(1)}°</div>
+                    `;
+
+                    let scale = Math.min(w/base, h/hgt) * 14;
+                    let hw = base/2, hh = hgt/2;
+                    let v = [
+                        rotateAndProject(hw, -hh, -hw, scale, cx, cy),
+                        rotateAndProject(hw, -hh, hw, scale, cx, cy),
+                        rotateAndProject(-hw, -hh, hw, scale, cx, cy),
+                        rotateAndProject(-hw, -hh, -hw, scale, cx, cy),
+                        rotateAndProject(0, hh, 0, scale, cx, cy)
+                    ];
+
+                    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.moveTo(v[0].u, v[0].v); ctx.lineTo(v[1].u, v[1].v); ctx.lineTo(v[2].u, v[2].v); ctx.lineTo(v[3].u, v[3].v); ctx.closePath(); ctx.stroke();
+                    for(let i=0; i<4; i++) {
+                        ctx.beginPath(); ctx.moveTo(v[i].u, v[i].v); ctx.lineTo(v[4].u, v[4].v); ctx.stroke();
+                    }
+                    v.forEach(pt => {
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.beginPath(); ctx.arc(pt.u, pt.v, 3.5, 0, Math.PI*2); ctx.fill();
+                    });
+                    document.getElementById('trigMsgBox').innerHTML = 'Interactive 3D Pyramid Model (60% unzoomed default, scroll/buttons to adjust zoom)';
+                }
+                else if (shape === 'prism') {
+                    let w_base = parseFloat(document.getElementById('pr_wid').value) || 6;
+                    let l_base = parseFloat(document.getElementById('pr_len').value) || 10;
+                    let h_prism = parseFloat(document.getElementById('pr_hgt').value) || 4;
+                    let faceAngle = Math.atan(h_prism/(w_base/2)) * (180/Math.PI);
+
+                    res.innerHTML = `
+                        <div class="mb-1 text-emerald-300">1. Cross-Section Right Triangle</div>
+                        <div class="mb-1 text-emerald-300">2. Face Angle with Base</div>
+                        <div class="text-white font-bold bg-emerald-900/40 py-1 rounded inline-block px-2">\\( \\tan^{-1}(${h_prism}/${w_base/2}) \\) = ${faceAngle.toFixed(1)}°</div>
+                    `;
+
+                    let scale = 16;
+                    let hw = w_base/2, hl = l_base/2, hh = h_prism/2;
+                    let v = [
+                        rotateAndProject(hl, -hh, -hw, scale, cx, cy),
+                        rotateAndProject(hl, -hh, hw, scale, cx, cy),
+                        rotateAndProject(-hl, -hh, hw, scale, cx, cy),
+                        rotateAndProject(-hl, -hh, -hw, scale, cx, cy),
+                        rotateAndProject(hl, hh, 0, scale, cx, cy),
+                        rotateAndProject(-hl, hh, 0, scale, cx, cy)
+                    ];
+
+                    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+                    ctx.beginPath(); ctx.moveTo(v[0].u, v[0].v); ctx.lineTo(v[1].u, v[1].v); ctx.lineTo(v[2].u, v[2].v); ctx.lineTo(v[3].u, v[3].v); ctx.closePath(); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(v[0].u, v[0].v); ctx.lineTo(v[4].u, v[4].v); ctx.lineTo(v[1].u, v[1].v); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(v[3].u, v[3].v); ctx.lineTo(v[5].u, v[5].v); ctx.lineTo(v[2].u, v[2].v); ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(v[4].u, v[4].v); ctx.lineTo(v[5].u, v[5].v); ctx.stroke();
+
+                    v.forEach(pt => {
+                        ctx.fillStyle = '#38bdf8';
+                        ctx.beginPath(); ctx.arc(pt.u, pt.v, 3.5, 0, Math.PI*2); ctx.fill();
+                    });
+
+                    document.getElementById('trigMsgBox').innerHTML = 'Interactive 3D Triangular Prism (60% unzoomed default, scroll/buttons to adjust zoom)';
+                }
+            } 
+            else if(mode === 'right') {
+                let b = parseFloat(document.getElementById('trigBase').value) || 4;
+                let a = parseFloat(document.getElementById('trigHeight').value) || 3;
+                let c = Math.sqrt(a*a + b*b);
+                let theta = Math.atan(a/b) * (180/Math.PI);
+                
+                res.innerHTML = `
+                    <div class="mb-2">Hypotenuse: \\( \\sqrt{${b}^2 + ${a}^2} \\) = <span class="text-emerald-400 font-bold">${c.toFixed(2)}</span></div>
+                    <div>Angle: \\( \\tan^{-1}(${a}/${b}) \\) = <span class="text-emerald-400 font-bold">${theta.toFixed(1)}°</span></div>
+                `;
+                
+                let scale = Math.min((w-60)/b, (h-60)/a);
+                let rw = b*scale, rh = a*scale;
+                let ox = (w-rw)/2, oy = h - (h-rh)/2;
+                
+                ctx.lineWidth = 3; ctx.strokeStyle = '#34d399'; ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+                ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox+rw, oy); ctx.lineTo(ox, oy-rh); ctx.closePath();
+                ctx.fill(); ctx.stroke(); ctx.strokeRect(ox, oy-18, 18, 18);
+                document.getElementById('trigMsgBox').innerHTML = '2D Right-Angled Triangle Solver.';
+            }
+            else {
+                let a = parseFloat(document.getElementById('genSideA').value) || 7;
+                let ang = parseFloat(document.getElementById('genAngleC').value) || 40;
+                let b = parseFloat(document.getElementById('genSideB').value) || 10;
+                let angR = ang * (Math.PI/180);
+                
+                let c = Math.sqrt(a*a + b*b - 2*a*b*Math.cos(angR));
+                let area = 0.5 * a * b * Math.sin(angR);
+                
+                res.innerHTML = `
+                    <div class="mb-2">Side c: <span class="text-emerald-400 font-bold">${c.toFixed(2)}</span></div>
+                    <div>Area: <span class="text-emerald-400 font-bold">${area.toFixed(2)}</span></div>
+                `;
+                
+                let v3x = a * Math.cos(angR), v3y = a * Math.sin(angR);
+                let scale = Math.min((w-80)/Math.max(b,v3x), (h-80)/v3y);
+                let ox = 60, oy = h - 60;
+                
+                ctx.lineWidth = 3; ctx.strokeStyle = '#34d399'; ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+                ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox+b*scale, oy); ctx.lineTo(ox+v3x*scale, oy-v3y*scale); ctx.closePath();
+                ctx.fill(); ctx.stroke();
+                document.getElementById('trigMsgBox').innerHTML = 'General Triangle (SAS) Solver.';
+            }
+
+            if (window.renderMathInElement) {
+                renderMathInElement(res, { delimiters: [{left: '\\(', right: '\\)', display: false}] });
+            }
+        }
+
+        // --- GRAPHS LOGIC ---
+        let myChart = null;
+        function updateGraphUI() {
+            const type = document.getElementById('graphType').value;
+            ['polyControls', 'recipControls', 'expControls'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            if(type === 'poly') document.getElementById('polyControls').classList.remove('hidden');
+            if(type === 'recip') document.getElementById('recipControls').classList.remove('hidden');
+            if(type === 'exp') document.getElementById('expControls').classList.remove('hidden');
+            renderGraph();
+        }
+
+        function renderGraph() {
+            const type = document.getElementById('graphType').value;
+            let eq = ""; let labels = []; let data = [];
+            
+            if (type === 'poly') {
+                let a = parseFloat(document.getElementById('paramA').value);
+                let b = parseFloat(document.getElementById('paramB').value);
+                let c = parseFloat(document.getElementById('paramC').value);
+                let d = parseFloat(document.getElementById('paramD').value);
+                let terms = [];
+                if(a !== 0) terms.push(`${a === 1 ? '' : (a === -1 ? '-' : a)}x³`);
+                if(b !== 0) terms.push(`${b > 0 && terms.length ? '+' : ''}${b === 1 ? '' : (b === -1 ? '-' : b)}x²`);
+                if(c !== 0) terms.push(`${c > 0 && terms.length ? '+' : ''}${c === 1 ? '' : (c === -1 ? '-' : c)}x`);
+                if(d !== 0) terms.push(`${d > 0 && terms.length ? '+' : ''}${d}`);
+                eq = terms.length ? `y = ${terms.join(' ')}` : 'y = 0';
+                
+                for (let x = -6; x <= 6; x += 0.2) { labels.push(x.toFixed(1)); data.push(a*x*x*x + b*x*x + c*x + d); }
+            } else if (type === 'recip') {
+                let a = parseFloat(document.getElementById('paramRecipA').value);
+                eq = `y = \\frac{${a}}{x}`;
+                for (let x = -6; x <= 6; x += 0.2) { labels.push(x.toFixed(1)); data.push(Math.abs(x)<0.1 ? null : a/x); }
+            } else if (type === 'exp') {
+                let a = parseFloat(document.getElementById('paramExpA').value);
+                let b = parseFloat(document.getElementById('paramExpB').value);
+                eq = `y = ${a}(${b})^x`;
+                for (let x = -4; x <= 4; x += 0.2) { labels.push(x.toFixed(1)); data.push(a * Math.pow(b, x)); }
+            }
+
+            document.getElementById('equationDisplay').innerText = '';
+            katex.render(eq, document.getElementById('equationDisplay'), {throwOnError: false});
+            
+            if (myChart) myChart.destroy();
+            Chart.defaults.color = '#94a3b8'; Chart.defaults.font.family = 'Inter';
+            myChart = new Chart(document.getElementById('graphCanvas').getContext('2d'), {
+                type: 'line',
+                data: { labels: labels, datasets: [{ data: data, borderColor: '#3b82f6', borderWidth: 3, pointRadius: 0, fill: false, spanGaps: false }] },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: '#334155' } }, y: { grid: { color: '#334155' }, suggestedMin: -20, suggestedMax: 20 } }, plugins: { legend: { display: false } } }
+            });
+        }
+        ['paramA','paramB','paramC','paramD','paramRecipA','paramExpA','paramExpB'].forEach(id => { document.getElementById(id).addEventListener('input', renderGraph); });
+
+        // --- VECTORS LOGIC ---
+        function drawVectors() {
+            let ax = parseFloat(document.getElementById('vecAx').value)||0, ay = parseFloat(document.getElementById('vecAy').value)||0;
+            let bx = parseFloat(document.getElementById('vecBx').value)||0, by = parseFloat(document.getElementById('vecBy').value)||0;
+            let ka = parseFloat(document.getElementById('scalarA').value)||1, mb = parseFloat(document.getElementById('scalarB').value)||1;
+            let fx = ax*ka, fy = ay*ka, gx = bx*mb, gy = by*mb;
+            let sx = fx+gx, sy = fy+gy;
+
+            const canvas = document.getElementById('vectorCanvas'); const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height; ctx.clearRect(0,0,w,h);
+            let maxVal = Math.max(Math.abs(fx), Math.abs(fy), Math.abs(gx), Math.abs(gy), Math.abs(sx), Math.abs(sy), 5);
+            let scale = (w/2 - 30)/maxVal; let cx = w/2, cy = h/2;
+
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1; ctx.beginPath();
+            for(let i = -Math.ceil(maxVal); i <= Math.ceil(maxVal); i++) {
+                ctx.moveTo(cx + i*scale, 0); ctx.lineTo(cx + i*scale, h);
+                ctx.moveTo(0, cy - i*scale); ctx.lineTo(w, cy - i*scale);
+            } ctx.stroke();
+            ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath();
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, h); ctx.moveTo(0, cy); ctx.lineTo(w, cy); ctx.stroke();
+
+            function drawArrow(fromX, fromY, toX, toY, color) {
+                let px1 = cx+fromX*scale, py1 = cy-fromY*scale, px2 = cx+toX*scale, py2 = cy-toY*scale;
+                ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(px1, py1); ctx.lineTo(px2, py2); ctx.stroke();
+                let angle = Math.atan2(py2-py1, px2-px1);
+                ctx.beginPath(); ctx.moveTo(px2, py2); ctx.lineTo(px2-15*Math.cos(angle-Math.PI/7), py2-15*Math.sin(angle-Math.PI/7));
+                ctx.lineTo(px2-15*Math.cos(angle+Math.PI/7), py2-15*Math.sin(angle+Math.PI/7)); ctx.fill();
+            }
+            drawArrow(0,0,fx,fy,'#60a5fa'); drawArrow(fx,fy,sx,sy,'#f87171'); drawArrow(0,0,sx,sy,'#4ade80');
+        }
+
+        // --- REWORKED STATISTICS & PROBABILITY ENGINE ---
+        function updateStatsUI() {
+            const mode = document.getElementById('statsMode').value;
+            document.getElementById('stats-panel-histogram').classList.add('hidden');
+            document.getElementById('stats-panel-cumfreq').classList.add('hidden');
+            document.getElementById('stats-panel-tree').classList.add('hidden');
+
+            document.getElementById('stats-panel-' + mode).classList.remove('hidden');
+            drawStatsCanvas();
+        }
+
+        function drawStatsCanvas() {
+            const mode = document.getElementById('statsMode').value;
+            const canvas = document.getElementById('statCanvas');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            const summary = document.getElementById('statsDynamicSummary');
+
+            if (mode === 'histogram') {
+                document.getElementById('statCanvasMsg').innerText = "Histogram with Unequal Class Intervals (Frequency Density on Vertical Axis)";
+                
+                const fs = [
+                    parseFloat(document.getElementById('f1').value) || 0,
+                    parseFloat(document.getElementById('f2').value) || 0,
+                    parseFloat(document.getElementById('f3').value) || 0,
+                    parseFloat(document.getElementById('f4').value) || 0
+                ];
+                const ws = [10, 20, 10, 20];
+                const fds = fs.map((f, i) => f / ws[i]);
+                fds.forEach((fd, i) => {
+                    let el = document.getElementById(`fd${i+1}`);
+                    if(el) el.innerText = fd.toFixed(2);
+                });
+
+                let totalN = fs.reduce((a, b) => a + b, 0);
+                summary.innerHTML = `
+                    <div class="text-purple-400 font-bold mb-1">Histogram Data Summary</div>
+                    <div>Total Sample Size (N) = <span class="text-white">${totalN}</span></div>
+                    <div>Highest Frequency Density = <span class="text-white">${Math.max(...fds).toFixed(2)}</span></div>
+                    <div>Modal Class Interval = <span class="text-white">30 ≤ x < 40</span></div>
+                `;
+
+                // Draw Histogram
+                const padLeft = 50, padBottom = 40, padTop = 30, padRight = 30;
+                const plotW = w - padLeft - padRight;
+                const plotH = h - padTop - padBottom;
+
+                const maxFd = Math.max(...fds, 4);
+                const scaleX = plotW / 60; // 0 to 60 on x axis
+                const scaleY = plotH / maxFd;
+
+                // Axes
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(padLeft, padTop); ctx.lineTo(padLeft, h - padBottom); ctx.lineTo(w - padRight, h - padBottom);
+                ctx.stroke();
+
+                // Axis Labels
+                ctx.fillStyle = '#94a3b8'; ctx.font = '11px Inter';
+                ctx.fillText('Frequency Density (F.D.)', padLeft - 10, padTop - 12);
+                ctx.fillText('x (Class Boundaries)', w - padRight - 110, h - 10);
+
+                // Grid & X-ticks
+                const boundaries = [0, 10, 30, 40, 60];
+                boundaries.forEach(b => {
+                    let px = padLeft + b * scaleX;
+                    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.moveTo(px, padTop); ctx.lineTo(px, h - padBottom); ctx.stroke();
+                    ctx.fillText(b.toString(), px - 6, h - padBottom + 16);
+                });
+
+                // Histogram Bars
+                const colors = ['#c084fc', '#a855f7', '#9333ea', '#7e22ce'];
+                let currentX = 0;
+                fds.forEach((fd, i) => {
+                    let barW = ws[i] * scaleX;
+                    let barH = fd * scaleY;
+                    let px = padLeft + currentX * scaleX;
+                    let py = h - padBottom - barH;
+
+                    ctx.fillStyle = colors[i];
+                    ctx.fillRect(px, py, barW, barH);
+                    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+                    ctx.strokeRect(px, py, barW, barH);
+
+                    // FD value on top of bar
+                    ctx.fillStyle = '#f8fafc'; ctx.font = '10px monospace';
+                    ctx.fillText(`FD: ${fd.toFixed(1)}`, px + barW/2 - 18, py - 6);
+
+                    currentX += ws[i];
+                });
+            }
+            else if (mode === 'cumfreq') {
+                document.getElementById('statCanvasMsg').innerText = "Cumulative Frequency Ogive Curve and Aligned Box-and-Whisker Plot";
+
+                const fs = [
+                    parseFloat(document.getElementById('cf_f1').value) || 0,
+                    parseFloat(document.getElementById('cf_f2').value) || 0,
+                    parseFloat(document.getElementById('cf_f3').value) || 0,
+                    parseFloat(document.getElementById('cf_f4').value) || 0
+                ];
+                
+                let cf = [0];
+                let run = 0;
+                fs.forEach((f, i) => {
+                    run += f;
+                    cf.push(run);
+                    document.getElementById(`cf_val${i+1}`).innerText = run;
+                });
+
+                const totalN = cf[4];
+                const q1_val = totalN * 0.25;
+                const q2_val = totalN * 0.50;
+                const q3_val = totalN * 0.75;
+
+                // Approximate x readings from linear interpolation
+                const bounds = [0, 10, 20, 30, 40];
+                function getXFromCF(targetCF) {
+                    for(let i=0; i<4; i++) {
+                        if(targetCF >= cf[i] && targetCF <= cf[i+1]) {
+                            let fraction = (targetCF - cf[i]) / (cf[i+1] - cf[i] || 1);
+                            return bounds[i] + fraction * (bounds[i+1] - bounds[i]);
+                        }
+                    }
+                    return 40;
+                }
+
+                const q1_x = getXFromCF(q1_val);
+                const q2_x = getXFromCF(q2_val);
+                const q3_x = getXFromCF(q3_val);
+                const iqr = q3_x - q1_x;
+
+                summary.innerHTML = `
+                    <div class="text-purple-400 font-bold mb-1">Ogive & Box Plot Calculations</div>
+                    <div>Total Frequency (N) = <span class="text-white">${totalN}</span></div>
+                    <div>Lower Quartile (Q1) [25%] = <span class="text-white">${q1_x.toFixed(1)}</span></div>
+                    <div>Median (Q2) [50%] = <span class="text-white">${q2_x.toFixed(1)}</span></div>
+                    <div>Upper Quartile (Q3) [75%] = <span class="text-white">${q3_x.toFixed(1)}</span></div>
+                    <div class="text-purple-300 font-bold border-t border-slate-800 pt-1">Interquartile Range (IQR) = ${iqr.toFixed(1)}</div>
+                `;
+
+                // Layout canvas: Upper 70% for Ogive, Lower 30% for Boxplot
+                const padL = 50, padR = 30;
+                const ogiveH = 260, padTop = 20;
+                const plotW = w - padL - padR;
+
+                const scaleX = plotW / 40; // 0 to 40
+                const scaleY = ogiveH / (totalN || 1);
+
+                // Draw Ogive Axes
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(padL, padTop); ctx.lineTo(padL, padTop + ogiveH); ctx.lineTo(w - padR, padTop + ogiveH);
+                ctx.stroke();
+
+                ctx.fillStyle = '#94a3b8'; ctx.font = '10px Inter';
+                ctx.fillText('Cum. Freq (F)', padL - 10, padTop - 6);
+
+                // Plot Ogive Curve Points
+                const pts = bounds.map((b, i) => ({ x: padL + b * scaleX, y: padTop + ogiveH - cf[i] * scaleY }));
+                ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for(let i=1; i<pts.length; i++) {
+                    ctx.lineTo(pts[i].x, pts[i].y);
+                }
+                ctx.stroke();
+
+                pts.forEach(p => {
+                    ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+                });
+
+                // Dashed Quartile Lines on Ogive
+                function drawQuartileDash(yVal, xVal, label, color) {
+                    let py = padTop + ogiveH - yVal * scaleY;
+                    let px = padL + xVal * scaleX;
+
+                    ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
+                    ctx.beginPath(); ctx.moveTo(padL, py); ctx.lineTo(px, py); ctx.lineTo(px, padTop + ogiveH); ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = color; ctx.font = '10px monospace';
+                    ctx.fillText(`${label}`, padL + 4, py - 3);
+                }
+
+                drawQuartileDash(q1_val, q1_x, `Q1=${q1_x.toFixed(1)}`, '#38bdf8');
+                drawQuartileDash(q2_val, q2_x, `Q2=${q2_x.toFixed(1)}`, '#4ade80');
+                drawQuartileDash(q3_val, q3_x, `Q3=${q3_x.toFixed(1)}`, '#f43f5e');
+
+                // Draw Box Plot in Bottom Section
+                const boxCenterY = padTop + ogiveH + 60;
+                const boxH = 30;
+
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(padL, boxCenterY + 45); ctx.lineTo(w - padR, boxCenterY + 45); ctx.stroke();
+                bounds.forEach(b => {
+                    let px = padL + b * scaleX;
+                    ctx.fillText(b.toString(), px - 4, boxCenterY + 58);
+                });
+
+                let pxMin = padL + 0 * scaleX;
+                let pxQ1 = padL + q1_x * scaleX;
+                let pxQ2 = padL + q2_x * scaleX;
+                let pxQ3 = padL + q3_x * scaleX;
+                let pxMax = padL + 40 * scaleX;
+
+                // Box
+                ctx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+                ctx.fillRect(pxQ1, boxCenterY - boxH/2, pxQ3 - pxQ1, boxH);
+                ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 2;
+                ctx.strokeRect(pxQ1, boxCenterY - boxH/2, pxQ3 - pxQ1, boxH);
+
+                // Median line inside box
+                ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(pxQ2, boxCenterY - boxH/2); ctx.lineTo(pxQ2, boxCenterY + boxH/2); ctx.stroke();
+
+                // Whiskers
+                ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.moveTo(pxMin, boxCenterY); ctx.lineTo(pxQ1, boxCenterY); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(pxQ3, boxCenterY); ctx.lineTo(pxMax, boxCenterY); ctx.stroke();
+
+                // Whisker ends
+                ctx.beginPath(); ctx.moveTo(pxMin, boxCenterY - 10); ctx.lineTo(pxMin, boxCenterY + 10); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(pxMax, boxCenterY - 10); ctx.lineTo(pxMax, boxCenterY + 10); ctx.stroke();
+
+                ctx.fillStyle = '#a855f7'; ctx.font = '10px font-mono';
+                ctx.fillText('Box-and-Whisker Plot', padL, boxCenterY - boxH/2 - 8);
+            }
+            else if (mode === 'tree') {
+                document.getElementById('statCanvasMsg').innerText = "Two-Stage Probability Tree Diagram with Calculated Combined Probabilities";
+
+                const red = Math.max(1, parseInt(document.getElementById('prob_red').value) || 1);
+                const blue = Math.max(1, parseInt(document.getElementById('prob_blue').value) || 1);
+                const isWith = document.getElementById('prob_replace').value === 'with';
+
+                const total1 = red + blue;
+                const pR1 = red / total1;
+                const pB1 = blue / total1;
+
+                // Second stage probabilities
+                let pR2_R1, pB2_R1, pR2_B1, pB2_B1;
+                if (isWith) {
+                    pR2_R1 = red / total1; pB2_R1 = blue / total1;
+                    pR2_B1 = red / total1; pB2_B1 = blue / total1;
+                } else {
+                    pR2_R1 = (red - 1) / (total1 - 1);
+                    pB2_R1 = blue / (total1 - 1);
+                    pR2_B1 = red / (total1 - 1);
+                    pB2_B1 = (blue - 1) / (total1 - 1);
+                }
+
+                const pRR = pR1 * pR2_R1;
+                const pRB = pR1 * pB2_R1;
+                const pBR = pB1 * pR2_B1;
+                const pBB = pB1 * pB2_B1;
+
+                summary.innerHTML = `
+                    <div class="text-purple-400 font-bold mb-1">Combined Pathway Probabilities</div>
+                    <div>P(Both Red) = <span class="text-white font-bold">${pRR.toFixed(3)}</span></div>
+                    <div>P(Red then Blue) = <span class="text-white font-bold">${pRB.toFixed(3)}</span></div>
+                    <div>P(Blue then Red) = <span class="text-white font-bold">${pBR.toFixed(3)}</span></div>
+                    <div>P(Both Blue) = <span class="text-white font-bold">${pBB.toFixed(3)}</span></div>
+                    <div class="text-purple-300 font-bold border-t border-slate-800 pt-1">P(At least 1 Red) = ${(1 - pBB).toFixed(3)}</div>
+                `;
+
+                // Draw Tree Diagram
+                const startX = 60, col1X = 220, col2X = 420;
+                const startY = h / 2;
+
+                function drawBranch(x1, y1, x2, y2, labelText, probText, color) {
+                    ctx.strokeStyle = color; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+                    // Node dot
+                    ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(x2, y2, 4, 0, Math.PI*2); ctx.fill();
+
+                    // Labels
+                    ctx.fillStyle = color; ctx.font = 'bold 12px Inter';
+                    ctx.fillText(labelText, x2 + 10, y2 + 4);
+
+                    // Probability fraction/decimal along line
+                    ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+                    ctx.fillText(probText, (x1 + x2)/2 - 15, (y1 + y2)/2 - 6);
+                }
+
+                // Stage 1
+                const topY = 100, bottomY = h - 100;
+                drawBranch(startX, startY, col1X, topY, 'Red', `${red}/${total1}`, '#f87171');
+                drawBranch(startX, startY, col1X, bottomY, 'Blue', `${blue}/${total1}`, '#60a5fa');
+
+                // Stage 2 Top Branches
+                const y1 = 50, y2 = 150;
+                let den2 = isWith ? total1 : (total1 - 1);
+                drawBranch(col1X, topY, col2X, y1, 'Red (RR)', `${isWith ? red : red-1}/${den2}`, '#f87171');
+                drawBranch(col1X, topY, col2X, y2, 'Blue (RB)', `${blue}/${den2}`, '#60a5fa');
+
+                // Stage 2 Bottom Branches
+                const y3 = h - 150, y4 = h - 50;
+                drawBranch(col1X, bottomY, col2X, y3, 'Red (BR)', `${red}/${den2}`, '#f87171');
+                drawBranch(col1X, bottomY, col2X, y4, 'Blue (BB)', `${isWith ? blue : blue-1}/${den2}`, '#60a5fa');
+
+                // Path totals
+                ctx.fillStyle = '#38bdf8'; ctx.font = '11px monospace';
+                ctx.fillText(`P = ${pRR.toFixed(3)}`, col2X + 80, y1 + 4);
+                ctx.fillText(`P = ${pRB.toFixed(3)}`, col2X + 80, y2 + 4);
+                ctx.fillText(`P = ${pBR.toFixed(3)}`, col2X + 80, y3 + 4);
+                ctx.fillText(`P = ${pBB.toFixed(3)}`, col2X + 80, y4 + 4);
+            }
+
+            if (window.renderMathInElement) {
+                renderMathInElement(summary, { delimiters: [{left: '\\(', right: '\\)', display: false}] });
+            }
+        }
+
+        window.onload = () => {
+            renderExamples();
+            updateGraphUI();
+            solveCompletingSquare();
+            updateZoomDisplay();
+            updateStatsUI();
+        };
+
+    </script>
+</body>
+                          </html>
